@@ -1,0 +1,6 @@
+@TechXPress_Api_HostAddress = http://localhost:5241
+
+GET {{TechXPress_Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

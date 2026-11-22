@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../TechXPress_Api/TechXPress_Api.csproj" />
   <Project Path="TechXPress.csproj" />
 </Solution>
