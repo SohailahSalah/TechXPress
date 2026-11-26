@@ -9,7 +9,7 @@ namespace TechXPress_Api.Mappers
         {
             return new UserDTO
             {
-                UserID = userModel.UserID,
+                UserID = userModel.Id,
                 Name = userModel.Name,
                 Email = userModel.Email,
                 Address = userModel.Address,
