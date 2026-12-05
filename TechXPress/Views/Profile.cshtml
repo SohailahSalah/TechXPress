@@ -1,3 +1,7 @@
+﻿@{
+    Layout = null;
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,17 +10,17 @@
     <meta name="theme-color" content="#0d1729">
     <title>My Profile | TechXpress</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="styles.css" rel="stylesheet">
-    <link href="profile.css" rel="stylesheet">
+    <link href="~/css/styles.css" rel="stylesheet">
+    <link href="~/css/profile.css" rel="stylesheet">
   </head>
   <body>
     <header class="site-header">
       <div class="header-main">
         <div class="container-fluid site-container header-inner">
-          <a class="brand" href="index.html" aria-label="TechXpress home">
+          <a class="brand" href="/Home/Index" aria-label="TechXpress home">
             <span class="brand-mark" aria-hidden="true">X</span><span class="brand-name">Tech<span>X</span>press</span>
           </a>
-          <form class="search-form" role="search" action="index.html#products">
+          <form class="search-form" role="search" action="/Home/Index#products">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"></circle><path d="m16 16 5 5"></path></svg>
             <input type="search" placeholder="Search for products, brand and more..." aria-label="Search products">
           </form>
@@ -27,14 +31,14 @@
               </button>
               <div class="profile-dropdown" id="profile-dropdown" hidden>
                 <div class="dropdown-user"><span class="avatar">AH</span><span><strong>Ahmed Hassan</strong><small>ahmed.hassan@email.com</small></span></div>
-                <a href="profile.html"><span aria-hidden="true">♙</span>My Profile</a>
+                <a href="/Account/Profile"><span aria-hidden="true">♙</span>My Profile</a>
                 <a href="#orders"><span aria-hidden="true">⬡</span>My Orders</a>
                 <a href="#orders"><span aria-hidden="true">♧</span>Track Order</a>
-                <a class="dropdown-signout" href="index.html"><span aria-hidden="true">⇥</span>Sign Out</a>
+                <a class="dropdown-signout" href="/Home/Index"><span aria-hidden="true">⇥</span>Sign Out</a>
               </div>
             </div>
             <a class="header-icon help-button" href="#support" aria-label="Help">?</a>
-            <a class="header-icon cart-icon" href="index.html#products" aria-label="Shopping cart">
+            <a class="header-icon cart-icon" href="/Home/Index#products" aria-label="Shopping cart">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
             </a>
             <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -43,11 +47,11 @@
       </div>
       <nav class="category-nav" aria-label="Main navigation">
         <div class="container-fluid site-container nav-inner">
-          <a class="all-categories" href="index.html#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>All Categories</span></a>
+          <a class="all-categories" href="/Home/Index#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>All Categories</span></a>
           <div class="nav-links">
-            <a href="index.html#products">Laptops</a><a href="index.html#products">Mobiles</a><a href="index.html#products">Camera</a><a href="index.html#products">Audio</a><a href="index.html#products">Smart Home</a><a href="index.html#products">Gaming</a>
+            <a href="/Home/Index#products">Laptops</a><a href="/Home/Index#products">Mobiles</a><a href="/Home/Index#products">Camera</a><a href="/Home/Index#products">Audio</a><a href="/Home/Index#products">Smart Home</a><a href="/Home/Index#products">Gaming</a>
           </div>
-          <a class="sale-link" href="index.html#products">Spring sale: up to 40% off</a>
+          <a class="sale-link" href="/Home/Index#products">Spring sale: up to 40% off</a>
         </div>
       </nav>
     </header>
@@ -68,7 +72,7 @@
           <nav aria-label="Profile navigation">
             <a class="selected" href="#personal-information"><span>♙</span>Profile Settings</a>
             <a href="#orders"><span>⬡</span>My Orders</a>
-            <a class="sign-out" href="index.html"><span>⇥</span>Sign Out</a>
+            <a class="sign-out" href="/Home/Index"><span>⇥</span>Sign Out</a>
           </nav>
         </aside>
         <div class="profile-content">
@@ -112,18 +116,18 @@
     <footer class="store-footer" id="support">
       <div class="footer-top profile-container">
         <div class="footer-brand-block">
-          <a class="brand" href="index.html" aria-label="TechXpress home"><span class="brand-mark" aria-hidden="true">X</span><span class="brand-name">Tech<span>X</span>press</span></a>
+          <a class="brand" href="/Home/Index" aria-label="TechXpress home"><span class="brand-mark" aria-hidden="true">X</span><span class="brand-name">Tech<span>X</span>press</span></a>
           <p>Your ultimate destination for next-gen tech, laptops, and smart gadgets.</p>
           <form class="subscribe-form"><label class="visually-hidden" for="subscribe-email">Email address</label><input id="subscribe-email" type="email" placeholder="enter your email"><button type="submit">Subscribe</button></form>
           <div class="social-links" aria-label="Social media"><a href="#support" aria-label="LinkedIn">in</a><a href="#support" aria-label="Facebook">f</a><a href="#support" aria-label="Instagram">◎</a></div>
         </div>
-        <div class="footer-links"><h2>Categories</h2><a href="index.html#products">Laptops &amp; Workstations</a><a href="index.html#products">Smartphones</a><a href="index.html#products">Audio &amp; Headphones</a><a href="index.html#products">Smart Watches</a><a href="index.html#products">Accessories</a></div>
+        <div class="footer-links"><h2>Categories</h2><a href="/Home/Index#products">Laptops &amp; Workstations</a><a href="/Home/Index#products">Smartphones</a><a href="/Home/Index#products">Audio &amp; Headphones</a><a href="/Home/Index#products">Smart Watches</a><a href="/Home/Index#products">Accessories</a></div>
         <div class="footer-links"><h2>Support</h2><a href="#orders">Track Your Order</a><a href="#support">Returns &amp; Refunds</a><a href="#support">Shipping Info</a><a href="#support">Warranty Policy</a><a href="#support">Contact Us</a></div>
         <div class="footer-links"><h2>Company</h2><a href="#support">About TechXpress</a><a href="#support">Privacy Policy</a><a href="#support">Terms of Service</a><a href="#support">Security &amp; SSI</a></div>
       </div>
       <div class="footer-bottom profile-container"><span>© 2025 TechXpress. All rights reserved.</span><span>◈ &nbsp;256-bit SSL Secured</span><span class="payments">VISA &nbsp; ●● &nbsp; PayPal &nbsp; InstaPay</span></div>
     </footer>
-    <script src="storefront-account.js"></script>
-    <script src="profile.js"></script>
+    <script src="~/js/storefront-account.js"></script>
+    <script src="~/js/profile.js"></script>
   </body>
 </html>
