@@ -61,6 +61,19 @@ namespace TechXPress_Api.Controllers
 
             return Ok(user.ToUserDto());
         }
+        [HttpPut("users/{userId:int}")]
+        public async Task<IActionResult> UpdateUser([FromRoute] int userId, [FromBody] UserDTO userDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var updatedUser = await _accountRepo.UpdateUserAsync(userId, userDto);
+            if (updatedUser == null)
+                return NotFound();
+
+            return Ok(updatedUser.ToUserDto());
+        }
+
 
         [HttpPost("admins")]
         public async Task<IActionResult> CreateAdmin([FromBody] CreateAdminDTO createAdminDto)

@@ -7,6 +7,7 @@ namespace TechXPress_Api.Interfaces
     {
         Task<(bool Success, string? Error, User? User, string? Token)> RegisterUserAsync(RegisterDTO registerDto);
         Task<(bool Success, string? Error, User? User, string? Token)> LoginUserAsync(LoginDTO loginDto);
+        Task<User?> UpdateUserAsync(int userId, UserDTO userDto);
         Task<User?> GetUserByIdAsync(int userId);
         Task<List<User>> GetAllUsersAsync();
         Task<Admin?> CreateAdminAsync(CreateAdminDTO createAdminDto);

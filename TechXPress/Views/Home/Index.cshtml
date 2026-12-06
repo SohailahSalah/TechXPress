@@ -17,7 +17,7 @@
     <header class="site-header">
       <div class="header-main">
         <div class="container-fluid site-container header-inner">
-          <a class="brand" href="#" aria-label="TechXpress home">
+          <a class="brand" asp-controller="Home" asp-action="Index" aria-label="TechXpress home">
             <span class="brand-mark" aria-hidden="true">X</span>
             <span class="brand-name">Tech<span>X</span>press</span>
           </a>
@@ -34,11 +34,11 @@
               </button>
               <div class="profile-dropdown" id="profile-dropdown" hidden>
                 <div class="dropdown-user"><span class="avatar">AH</span><span><strong>Ahmed Hassan</strong><small>ahmed.hassan@email.com</small></span></div>
-                <a href="/Account/Profile"><span aria-hidden="true">♙</span>My Profile</a>
-                <a href="/Account/Profile#orders"><span aria-hidden="true">⬡</span>My Orders</a>
-                <a href="/Account/Profile#orders"><span aria-hidden="true">♧</span>Track Order</a>
-                <a class="dropdown-signout" href="/Home/Index"><span aria-hidden="true">⇥</span>Sign Out</a>
-              </div>
+                    <a asp-controller="Account" asp-action="Profile"><span aria-hidden="true">♙</span>My Profile</a>
+                    <a asp-controller="Account" asp-action="Profile" asp-fragment="orders"><span aria-hidden="true">⬡</span>My Orders</a>
+                    <a asp-controller="Account" asp-action="Profile" asp-fragment="orders"><span aria-hidden="true">♧</span>Track Order</a>
+                    <a class="dropdown-signout" asp-controller="Home" asp-action="Index"><span aria-hidden="true">⇥</span>Sign Out</a>
+                </div>
             </div>
             <button class="header-icon help-button" type="button" aria-label="Help">?</button>
             <button class="header-icon cart-icon" type="button" aria-label="Shopping cart">
@@ -152,7 +152,7 @@
           <div class="product-grid" id="product-grid">
             <article class="product-card" data-category="laptops" data-name="HP ZBook Firefly 15 G7 Workstation laptop">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x.png" alt="Laptop on a desk framed by green tropical leaves">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x.png" alt="Laptop on a desk framed by green tropical leaves">
                 <span class="product-tag">Save 13%</span>
                 <button class="favorite-button" type="button" aria-label="Add laptop to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
@@ -164,7 +164,7 @@
             </article>
             <article class="product-card" data-category="cameras" data-name="digital camera compact camera">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x2.png" alt="Compact digital camera with its screen showing two people">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x2.png" alt="Compact digital camera with its screen showing two people">
                 <button class="favorite-button" type="button" aria-label="Add camera to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
               <div class="product-info">
@@ -175,7 +175,7 @@
             </article>
             <article class="product-card" data-category="laptops" data-name="Apple MacBook laptop">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x3.png" alt="Silver Apple laptop viewed from behind">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x3.png" alt="Silver Apple laptop viewed from behind">
                 <span class="product-tag">new</span>
                 <button class="favorite-button" type="button" aria-label="Add laptop to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
@@ -187,7 +187,7 @@
             </article>
             <article class="product-card" data-category="cameras" data-name="Sony camera lens">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x4 (2).png" alt="Close-up of a black Sony mirrorless camera and lens">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x4 (2).png" alt="Close-up of a black Sony mirrorless camera and lens">
                 <span class="product-tag">TOP RATED</span>
                 <button class="favorite-button" type="button" aria-label="Add camera to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
@@ -199,7 +199,7 @@
             </article>
             <article class="product-card" data-category="accessories" data-name="Samsung earbuds wireless audio">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x5.png" alt="Bronze Samsung wireless earbuds case on a golden background">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x5.png" alt="Bronze Samsung wireless earbuds case on a golden background">
                 <button class="favorite-button" type="button" aria-label="Add earbuds to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
               <div class="product-info">
@@ -210,7 +210,7 @@
             </article>
             <article class="product-card" data-category="mobile" data-name="Samsung Galaxy mobile phone">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x6.png" alt="Silver smartphone photographed against a dark background">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x6.png" alt="Silver smartphone photographed against a dark background">
                 <span class="product-tag">10% OFF</span>
                 <button class="favorite-button" type="button" aria-label="Add phone to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
@@ -222,7 +222,7 @@
             </article>
             <article class="product-card" data-category="mobile" data-name="Apple iPhone mobile phone">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x7.png" alt="Close-up of a silver smartphone camera">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x7.png" alt="Close-up of a silver smartphone camera">
                 <button class="favorite-button" type="button" aria-label="Add phone to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
               <div class="product-info">
@@ -233,7 +233,7 @@
             </article>
             <article class="product-card" data-category="cameras" data-name="Canon vintage camera">
               <div class="product-image-wrap">
-                <img src="~/assest/images/products/unsplash_wBPN8aYudjI@2x8.png" alt="Classic Canon film camera on a light background">
+                <img src="~/assets/images/products/unsplash_wBPN8aYudjI@2x8.png" alt="Classic Canon film camera on a light background">
                 <button class="favorite-button" type="button" aria-label="Add camera to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg></button>
               </div>
               <div class="product-info">

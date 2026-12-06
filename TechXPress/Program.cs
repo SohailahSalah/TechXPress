@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,8 +11,17 @@ builder.Services.AddControllersWithViews()
 
 builder.Services.AddHttpClient("TechXPressApi", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7131/"); 
+    client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]!);
 });
+
+// 1. تفعيل Cookie Authentication لتخزين بيانات الدخول والصلاحيات (Admin / User)
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Home/Index";
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    });
 
 builder.Services.AddSession(options =>
 {
@@ -32,6 +42,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseSession();
+app.UseAuthentication(); // 2. مهم جداً يكون قبل UseAuthorization
 app.UseAuthorization();
 
 app.MapStaticAssets();

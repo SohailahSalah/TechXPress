@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TechXPress_Api.DTOs.Product;
 using TechXPress_Api.Interfaces;
 using TechXPress_Api.Mappers;
@@ -36,6 +37,7 @@ namespace TechXPress_Api.Controllers
             return Ok(product.ToProductDto());
         }
 
+        //[Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateProductDTO productDto)
         {
@@ -52,6 +54,7 @@ namespace TechXPress_Api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = productModel.ProductID }, (createdProduct ?? productModel).ToProductDto());
         }
 
+        //[Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateProductDTO updateDto)
         {
@@ -69,6 +72,7 @@ namespace TechXPress_Api.Controllers
             return Ok((updatedProduct ?? productModel).ToProductDto());
         }
 
+        //[Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
