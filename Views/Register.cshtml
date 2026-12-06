@@ -1,3 +1,4 @@
+@model TechXPress.DTOs.RegisterDTO
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="en">
@@ -354,7 +355,7 @@ body {
             </div>
             <span class="logo-text">Tech<span>X</span>press</span>
         </div>
-        <a href="#" class="back-home">
+        <a asp-controller="Home" asp-action="Index" class="back-home">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             Back to Home
         </a>
@@ -371,23 +372,27 @@ body {
                 <h1 class="title">Create Account</h1>
                 <p class="subtitle">Join TechXpress for faster checkout and order tracking</p>
 
-                <form id="registerForm">
+                <form id="registerForm" asp-controller="Account" asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" style="color: #ff6b6b; font-size: 13px; margin-bottom: 12px;"></div>
                     <!-- Full Name -->
                     <div class="input-group">
                         <label for="fullname">Full Name</label>
-                        <input type="text" id="fullname" placeholder="enter your full name" required>
+                        <input asp-for="FullName" type="text" id="fullname" placeholder="enter your full name" required>
+                        <span asp-validation-for="FullName" style="color: #ff6b6b; font-size: 12px;"></span>
                     </div>
 
                     <!-- Email Address -->
                     <div class="input-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" placeholder="name@@example.com" required>
+                        <input asp-for="Email" type="email" id="email" placeholder="name@@example.com" required>
+                        <span asp-validation-for="Email" style="color: #ff6b6b; font-size: 12px;"></span>
                     </div>
 
                     <!-- Phone Number -->
                     <div class="input-group">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" placeholder="+20 1XX XXX XXXX" required>
+                        <input asp-for="PhoneNumber" type="tel" id="phone" placeholder="+20 1XX XXX XXXX" required>
+                        <span asp-validation-for="PhoneNumber" style="color: #ff6b6b; font-size: 12px;"></span>
                     </div>
 
                     <!-- Passwords Row -->
@@ -396,7 +401,8 @@ body {
                         <div class="input-group half-width">
                             <label for="password">Password</label>
                             <div class="password-wrapper">
-                                <input type="password" id="password" placeholder="......." required>
+                                <input asp-for="Password" type="password" id="password" placeholder="......." required>
+                                <span asp-validation-for="Password" style="color: #ff6b6b; font-size: 12px;"></span>
                                 <button type="button" class="toggle-password" data-target="password">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
@@ -410,7 +416,8 @@ body {
                         <div class="input-group half-width">
                             <label for="confirmPassword">confirm password</label>
                             <div class="password-wrapper">
-                                <input type="password" id="confirmPassword" placeholder="......." required>
+                                <input asp-for="ConfirmPassword" type="password" id="confirmPassword" placeholder="......." required>
+                                <span asp-validation-for="ConfirmPassword" style="color: #ff6b6b; font-size: 12px;"></span>
                                 <button type="button" class="toggle-password" data-target="confirmPassword">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
@@ -438,7 +445,7 @@ body {
 
                 <!-- Footer Text -->
                 <p class="footer-text">
-                    Already have an account? <a href="#">Sign in</a>
+                    Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a>
                 </p>
             </div>
         </div>
@@ -476,11 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     
-    const registerForm = document.getElementById('registerForm');
-    registerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('Create Account clicked!');
-    });
+    
 });
     </script>
 </body>
