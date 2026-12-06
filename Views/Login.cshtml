@@ -1,4 +1,5 @@
-@{ Layout = null; }
+@{ Layout = null; 
+@model TechXPress.DTOs.LoginDTO
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -384,7 +385,7 @@ body {
             </div>
             <span class="logo-text">Tech<span>X</span>press</span>
         </div>
-        <a href="#" class="back-home">
+        <a asp-controller="Home" asp-action="Index" class="back-home">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             Back to Home
         </a>
@@ -401,18 +402,21 @@ body {
                 <h1 class="title">Welcome Back</h1>
                 <p class="subtitle">sign in to access your TechXpress account and orders</p>
 
-                <form id="loginForm">
+                <form id="loginForm" asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" style="color: #ff6b6b; font-size: 13px; margin-bottom: 15px;"></div>
                     <!-- Email Input -->
                     <div class="input-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="name@@example.com" required>
+                        <input asp-for="Email" name="Email" type="email" id="email" placeholder="name@@example.com" required>
+                        <span asp-validation-for="Email" style="color: #ff6b6b; font-size: 12px;"></span>
                     </div>
 
                     <!-- Password Input -->
                     <div class="input-group">
                         <label for="password">Password</label>
                         <div class="password-wrapper">
-                            <input type="password" id="password" placeholder="......." required>
+                            <input asp-for="Password" name="Password" type="password" id="password" placeholder="......." required>
+                            
                             <button type="button" class="toggle-password" id="togglePassword">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
@@ -420,6 +424,7 @@ body {
                                 </svg>
                             </button>
                         </div>
+                        <span asp-validation-for="Password" style="color: #ff6b6b; font-size: 12px;"></span>
                     </div>
 
                     <!-- Options Row -->
@@ -453,9 +458,7 @@ body {
                 </button>
 
                 <!-- Footer Text -->
-                <p class="footer-text">
-                    Don't have an account? <a href="#">create one</a>
-                </p>
+                <p class="footer-text">Don't have an account? <a asp-controller="Account" asp-action="Register">create one</a></p>
             </div>
         </div>
     </main>
@@ -490,11 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     
-    const loginForm = document.getElementById('loginForm');
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('Sign in clicked!');
-    });
+    
 });
     </script>
 </body>
