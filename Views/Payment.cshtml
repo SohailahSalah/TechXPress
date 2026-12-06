@@ -1,3 +1,4 @@
+@model TechXPress.Models.Payment.PaymentDTO
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="en">
@@ -548,7 +549,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                 </div>
             </div>
 
-            <a href="#" class="back-to-cart">
+            <a href="/Order/Checkout" class="back-to-cart">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 Back to shipping
             </a>
@@ -560,7 +561,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
         <div>
             <span class="small-title">FINAL STEP</span>
             <h1 class="page-title">Complete your order</h1>
-            <p class="page-subtitle">You're just a few details away from your new tech.</p>
+            <p class="page-subtitle">
+               You're just a few details away from your new tech.
+               @if (Model?.OrderID > 0)
+               {
+                    <span>(Order #@Model.OrderID)</span>
+               }
+            </p>
         </div>
         <div class="secure-badge">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -718,7 +725,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
             <div class="summary-totals">
                 <div class="total-row">
                     <span>Subtotal</span>
-                    <span>31,500 EGP</span>
+                    <span>@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
                 </div>
                 <div class="total-row">
                     <span>Estimated shipping</span>
@@ -735,7 +742,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                     <span class="label">Total</span>
                     <span class="tax">Including Taxes</span>
                 </div>
-                <span class="amount">31,500 EGP</span>
+                <span class="amount">@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
             </div>
 
             <!-- Active Place Order Button -->
@@ -905,24 +912,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
    
     const placeOrderBtn = document.getElementById('placeOrderBtn');
-    if (placeOrderBtn) {
-        placeOrderBtn.addEventListener('click', () => {
-            const originalText = placeOrderBtn.innerHTML;
-            placeOrderBtn.innerHTML = 'Processing...';
-            placeOrderBtn.style.opacity = '0.7';
-            
+if (placeOrderBtn) {
+    placeOrderBtn.addEventListener('click', () => {
+        const originalText = placeOrderBtn.innerHTML;
+        placeOrderBtn.innerHTML = 'Processing...';
+        placeOrderBtn.style.opacity = '0.7';
+
+        setTimeout(() => {
+            placeOrderBtn.innerHTML = 'Order Placed Successfully!';
+            placeOrderBtn.style.backgroundColor = '#10b981';
+
             setTimeout(() => {
-                placeOrderBtn.innerHTML = 'Order Placed Successfully!';
-                placeOrderBtn.style.backgroundColor = '#10b981'; 
-                
-                setTimeout(() => {
-                    placeOrderBtn.innerHTML = originalText;
-                    placeOrderBtn.style.backgroundColor = '';
-                    placeOrderBtn.style.opacity = '1';
-                }, 2000);
-            }, 1500);
-        });
-    }
+                placeOrderBtn.innerHTML = originalText;
+                placeOrderBtn.style.backgroundColor = '';
+                placeOrderBtn.style.opacity = '1';
+            }, 2000);
+        }, 1500);
+    });
+}
 
    
     const subscribeBtn = document.querySelector('.btn-subscribe');
