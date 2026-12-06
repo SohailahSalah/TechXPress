@@ -1,0 +1,160 @@
+﻿@model TechXPress.Models.Account.UserDTO
+@{
+    Layout = null;
+    var orders = ViewBag.Orders as List<TechXPress.Models.Order.OrderDTO> ?? new List<TechXPress.Models.Order.OrderDTO>();
+    var initials = !string.IsNullOrEmpty(Model.Name) && Model.Name.Length >= 2
+        ? Model.Name.Substring(0, 2).ToUpper()
+        : "US";
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1729">
+    <title>My Profile | TechXpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/styles.css" rel="stylesheet">
+    <link href="~/css/profile.css" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-main">
+            <div class="container-fluid site-container header-inner">
+                <a class="brand" href="/Home/Index" aria-label="TechXpress home">
+                    <span class="brand-mark" aria-hidden="true">X</span><span class="brand-name">Tech<span>X</span>press</span>
+                </a>
+                <form class="search-form" role="search" action="/Home/Index#products">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"></circle><path d="m16 16 5 5"></path></svg>
+                    <input type="search" placeholder="Search for products, brand and more..." aria-label="Search products">
+                </form>
+                <div class="header-actions">
+                    <div class="account-menu-anchor">
+                        <button class="header-icon account-button" type="button" aria-label="Account" aria-expanded="false" aria-controls="profile-dropdown">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown" hidden>
+                            <div class="dropdown-user"><span class="avatar">@initials</span><span><strong>@Model.Name</strong><small>@Model.Email</small></span></div>
+                            <a href="/Account/Profile"><span aria-hidden="true">♙</span>My Profile</a>
+                            <a href="#orders"><span aria-hidden="true">⬡</span>My Orders</a>
+                            <a href="#orders"><span aria-hidden="true">♧</span>Track Order</a>
+                            <a class="dropdown-signout" href="/Home/Index"><span aria-hidden="true">⇥</span>Sign Out</a>
+                        </div>
+                    </div>
+                    <a class="header-icon help-button" href="#support" aria-label="Help">?</a>
+                    <a class="header-icon cart-icon" href="/Home/Index#products" aria-label="Shopping cart">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                    </a>
+                    <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                </div>
+            </div>
+        </div>
+        <nav class="category-nav" aria-label="Main navigation">
+            <div class="container-fluid site-container nav-inner">
+                <a class="all-categories" href="/Home/Index#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>All Categories</span></a>
+                <div class="nav-links">
+                    <a href="/Home/Index#products">Laptops</a><a href="/Home/Index#products">Mobiles</a><a href="/Home/Index#products">Camera</a><a href="/Home/Index#products">Audio</a><a href="/Home/Index#products">Smart Home</a><a href="/Home/Index#products">Gaming</a>
+                </div>
+                <a class="sale-link" href="/Home/Index#products">Spring sale: up to 40% off</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+        <section class="profile-intro">
+            <span>MY ACCOUNT</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal details and follow your orders in one place</p>
+        </section>
+        <div class="profile-layout">
+            <aside class="profile-sidebar panel">
+                <div class="profile-person">
+                    <span class="profile-avatar">@initials</span>
+                    <strong>@Model.Name</strong>
+                    <small>@Model.Email</small>
+                </div>
+                <nav aria-label="Profile navigation">
+                    <a class="selected" href="#personal-information"><span>♙</span>Profile Settings</a>
+                    <a href="#orders"><span>⬡</span>My Orders</a>
+                    <a class="sign-out" href="/Home/Index"><span>⇥</span>Sign Out</a>
+                </nav>
+            </aside>
+            <div class="profile-content">
+                <section class="panel profile-card" id="personal-information">
+                    <div class="section-title">
+                        <span class="section-icon" aria-hidden="true">♙</span>
+                        <div><h2>Personal Information</h2><p>Update your details used for delivery and order updates</p></div>
+                    </div>
+                    <form id="profile-form" data-user-id="@Model.UserID" novalidate>
+                        <div class="profile-form-grid">
+                            <label>Full Name<input name="fullName" type="text" value="@Model.Name" required minlength="2"></label>
+                            <label>Email Address<input name="email" type="email" value="@Model.Email" required></label>
+                            <label>Phone Number<input name="phone" type="tel" value="@Model.PhoneNumber" required pattern="\+?[0-9][0-9\s]{7,}"></label>
+                            <label>Address<input name="address" type="text" value="@Model.Address" required minlength="8"></label>
+                        </div>
+                        <div class="profile-save-row"><span id="profile-feedback" role="status" aria-live="polite"></span><button class="profile-primary" type="submit">Save Changes</button></div>
+                    </form>
+                </section>
+                <section class="panel profile-card orders-card" id="orders">
+                    <div class="section-title">
+                        <span class="section-icon" aria-hidden="true">⬡</span>
+                        <div><h2>My Orders</h2><p>Your order history and delivery status</p></div>
+                    </div>
+                    <div class="table-responsive profile-table-wrap">
+                        <table class="profile-table">
+                            <thead><tr><th>ORDER ID</th><th>ORDER DATE</th><th>TOTAL PRICE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+                            <tbody>
+                                @if (orders.Any())
+                                {
+                                    foreach (var order in orders)
+                                    {
+                                        var statusStr = order.OrderStatus.ToString();
+                                        var statusLower = statusStr.ToLower();
+                                        var isCancelled = statusLower == "cancelled";
+
+                                        <tr>
+                                            <td>#TX-@order.OrderID</td>
+                                            <td>@order.OrderDate.ToString("MMM dd, yyyy")</td>
+                                            <td class="price">EGP @order.TotalPrice.ToString("N0")</td>
+                                            <td><span class="status @statusLower">@statusStr</span></td>
+                                            <td>
+                                                <a class="track-button @(isCancelled ? "disabled" : "")"
+                                                   href="#orders"
+                                                   aria-disabled="@(isCancelled ? "true" : "false")">♧ &nbsp;Track Order</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" style="text-align:center; padding: 20px;">You haven't placed any orders yet.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="store-footer" id="support">
+        <div class="footer-top profile-container">
+            <div class="footer-brand-block">
+                <a class="brand" href="/Home/Index" aria-label="TechXpress home"><span class="brand-mark" aria-hidden="true">X</span><span class="brand-name">Tech<span>X</span>press</span></a>
+                <p>Your ultimate destination for next-gen tech, laptops, and smart gadgets.</p>
+                <form class="subscribe-form"><label class="visually-hidden" for="subscribe-email">Email address</label><input id="subscribe-email" type="email" placeholder="enter your email"><button type="submit">Subscribe</button></form>
+                <div class="social-links" aria-label="Social media"><a href="#support" aria-label="LinkedIn">in</a><a href="#support" aria-label="Facebook">f</a><a href="#support" aria-label="Instagram">◎</a></div>
+            </div>
+            <div class="footer-links"><h2>Categories</h2><a href="/Home/Index#products">Laptops &amp; Workstations</a><a href="/Home/Index#products">Smartphones</a><a href="/Home/Index#products">Audio &amp; Headphones</a><a href="/Home/Index#products">Smart Watches</a><a href="/Home/Index#products">Accessories</a></div>
+            <div class="footer-links"><h2>Support</h2><a href="#orders">Track Your Order</a><a href="#support">Returns &amp; Refunds</a><a href="#support">Shipping Info</a><a href="#support">Warranty Policy</a><a href="#support">Contact Us</a></div>
+            <div class="footer-links"><h2>Company</h2><a href="#support">About TechXpress</a><a href="#support">Privacy Policy</a><a href="#support">Terms of Service</a><a href="#support">Security &amp; SSI</a></div>
+        </div>
+        <div class="footer-bottom profile-container"><span>© 2025 TechXpress. All rights reserved.</span><span>◈ &nbsp;256-bit SSL Secured</span><span class="payments">VISA &nbsp; ●● &nbsp; PayPal &nbsp; InstaPay</span></div>
+    </footer>
+    <script src="~/js/storefront-account.js"></script>
+    <script src="~/js/profile.js"></script>
+</body>
+</html>

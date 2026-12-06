@@ -1,0 +1,490 @@
+@model TechXPress.Models.Account.RegisterDTO
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Create Account</title>
+    <!-- استيراد الخط -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-color: #0f172a; 
+    --card-bg: #1e293b; 
+    --input-bg: #0f172a; 
+    --primary-orange: #ff5722; 
+    --primary-cyan: #06b6d4; 
+    --text-white: #ffffff;
+    --text-gray: #94a3b8;
+    --border-color: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+
+.logo-text {
+    color: white;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-text span {
+    color: var(--primary-cyan);
+}
+
+.back-home {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.back-home:hover {
+    color: white;
+}
+
+
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 650px; 
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+.card-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+}
+
+.card-content {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.member-access {
+    color: var(--primary-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.title {
+    color: var(--text-white);
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-gray);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-white);
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 14px 16px;
+    color: var(--text-white);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #64748b;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-cyan);
+}
+
+
+.password-row {
+    display: flex;
+    gap: 20px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password:hover {
+    color: var(--text-white);
+}
+
+
+.terms-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    background-color: transparent;
+    border: 2px solid var(--primary-cyan);
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--primary-cyan);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--bg-color);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.terms-text {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+.terms-text a {
+    color: var(--primary-cyan);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-text a:hover {
+    text-decoration: underline;
+}
+
+
+.btn-signin {
+    width: 100%;
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+}
+
+.btn-signin:hover {
+    background-color: #e64a19;
+}
+
+.btn-signin:active {
+    transform: scale(0.98);
+}
+
+
+.footer-text {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.footer-text a {
+    color: var(--primary-cyan);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+
+@@media (max-width: 600px) {
+    .card-content {
+        padding: 30px 20px;
+    }
+    
+    .header {
+        padding: 15px 20px;
+    }
+    
+    .title {
+        font-size: 26px;
+    }
+
+    .password-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="logo-text">Tech<span>X</span>press</span>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="back-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Back to Home
+        </a>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="login-card">
+            <!-- Top Border Accent -->
+            <div class="card-accent"></div>
+
+            <div class="card-content">
+                <span class="member-access">Join TechXpress</span>
+                <h1 class="title">Create Account</h1>
+                <p class="subtitle">Join TechXpress for faster checkout and order tracking</p>
+
+                <form id="registerForm" asp-controller="Account" asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" style="color: #ff6b6b; font-size: 13px; margin-bottom: 12px;"></div>
+                    <!-- Full Name -->
+                    <div class="input-group">
+                        <label for="fullname">Full Name</label>
+                        <input asp-for="Name" type="text" id="fullname" placeholder="enter your full name" />
+                        <span asp-validation-for="Name" style="color: #ff6b6b; font-size: 12px;"></span>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input asp-for="Email" type="email" id="email" placeholder="name@@example.com" />
+                        <span asp-validation-for="Email" style="color: #ff6b6b; font-size: 12px;"></span>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input asp-for="PhoneNumber" type="tel" id="phone" placeholder="+20 1XX XXX XXXX" />
+                        <span asp-validation-for="PhoneNumber" style="color: #ff6b6b; font-size: 12px;"></span>
+                    </div>
+
+                    <!-- Passwords Row -->
+                    <div class="password-row">
+                        <!-- Password -->
+                        <div class="input-group half-width">
+                            <label for="password">Password</label>
+                            <div class="password-wrapper">
+                                <input asp-for="Password" type="password" id="password" placeholder="......." />
+                                <span asp-validation-for="Password" style="color: #ff6b6b; font-size: 12px;"></span>
+                                <button type="button" class="toggle-password" data-target="password">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="input-group half-width">
+                            <label for="confirmPassword">confirm password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirmPassword" placeholder="......." required/>
+                                
+                                <button type="button" class="toggle-password" data-target="confirmPassword">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms Checkbox -->
+                    <div class="terms-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="terms" required>
+                            <span class="checkmark"></span>
+                        </label>
+                        <span class="terms-text">
+                            I agree to the <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                        </span>
+                    </div>
+
+                    <!-- Create Account Button -->
+                    <button type="submit" class="btn-signin">Create Account</button>
+                </form>
+
+                <!-- Footer Text -->
+                <p class="footer-text">
+                    Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const toggleButtons = document.querySelectorAll('.toggle-password');
+
+    toggleButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('data-target');
+            const inputField = document.getElementById(targetId);
+            
+            const type = inputField.getAttribute('type') === 'password' ? 'text' : 'password';
+            inputField.setAttribute('type', type);
+            
+            if (type === 'text') {
+                this.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                `;
+            } else {
+                this.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                `;
+            }
+        });
+    });
+
+    
+    
+});
+    </script>
+</body>
+</html>

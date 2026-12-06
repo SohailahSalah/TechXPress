@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Track Your Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tracking.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="checkout-header">
+        <div class="container flex-between">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Tech<span>X</span>press</span>
+            </div>
+
+            <a href="#" class="back-to-cart">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Back to cart
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Tracking Section -->
+    <main class="tracking-main container">
+        
+        <!-- Header Title -->
+        <div class="tracking-header">
+            <span class="small-title">ORDER STATUS</span>
+            <h1 class="page-title">Track Your Order</h1>
+            <p class="page-subtitle">Follow your order journey in real-time</p>
+        </div>
+
+        <!-- Order Info Bar -->
+        <div class="order-info-bar">
+            <div class="info-left">
+                <span class="info-label">Order Details</span>
+                <h2 class="order-number">Order #TX-748392</h2>
+                <span class="order-date">Placed on Nov 29 2026</span>
+            </div>
+            <div class="info-right">
+                <span class="info-label">Est. Delivery</span>
+                <span class="delivery-date">Dec 2, 2026</span>
+            </div>
+        </div>
+
+        <!-- Progress Timeline -->
+        <div class="timeline-container">
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="step completed">
+                    <div class="step-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span class="step-title">Processing</span>
+                    <span class="step-time">Nov 29, 02:15 AM</span>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step completed">
+                    <div class="step-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span class="step-title">Order placed</span>
+                    <span class="step-time">Nov 29, 10:24 AM</span>
+                </div>
+
+                <!-- Step 3 (Active) -->
+                <div class="step active">
+                    <div class="step-icon">
+                        <div class="inner-dot"></div>
+                    </div>
+                    <span class="step-title">Shipped</span>
+                    <span class="step-time active-text">Out for Delivery</span>
+                </div>
+
+                <!-- Step 4 (Pending) -->
+                <div class="step pending">
+                    <div class="step-icon">
+                        <span>4</span>
+                    </div>
+                    <span class="step-title">Delivered</span>
+                    <span class="step-time">Expected Dec 2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="details-grid">
+            
+            <!-- Left Column: Order Items -->
+            <div class="details-card items-card">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <div>
+                        <h2>Order Items</h2>
+                        <p>3 items in this shipment</p>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <!-- Item 1 -->
+                    <div class="order-item">
+                        <div class="item-img bg-yellow">
+                            <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=100&auto=format&fit=crop" alt="Earbuds">
+                        </div>
+                        <div class="item-info">
+                            <h4>Samsung Galaxy Buds Live</h4>
+                            <p>16GB/512GB ssd<br>Qty:1</p>
+                        </div>
+                        <span class="item-price">EGP 3,450</span>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="order-item">
+                        <div class="item-img bg-wood">
+                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=100&auto=format&fit=crop" alt="Laptop">
+                        </div>
+                        <div class="item-info">
+                            <h4>Samsung Galaxy Buds Live</h4>
+                            <p>16GB/512GB ssd<br>Qty:1</p>
+                        </div>
+                        <span class="item-price">EGP 3,450</span>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="order-item">
+                        <div class="item-img bg-light-gray">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=100&auto=format&fit=crop" alt="Camera">
+                        </div>
+                        <div class="item-info">
+                            <h4>Samsung Galaxy Buds Live</h4>
+                            <p>16GB/512GB ssd<br>Qty:1</p>
+                        </div>
+                        <span class="item-price">EGP 3,450</span>
+                    </div>
+                </div>
+
+                <div class="shipment-total">
+                    <span>Shipment total</span>
+                    <span>31,500 EGP</span>
+                </div>
+            </div>
+
+            <!-- Right Column: Shipping Address -->
+            <div class="details-card address-card">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <div>
+                        <h2>Shipping Address</h2>
+                        <p>Standard Delivery</p>
+                    </div>
+                </div>
+
+                <div class="address-details">
+                    <p class="name">Ahmed Hassan</p>
+                    <p>Building 12, Street 90</p>
+                    <p>New Cairo, Cairo 11835</p>
+                    <p>Egypt</p>
+                    <p class="phone">+20100 000 0000</p>
+                </div>
+
+                <div class="address-actions">
+                    <button class="btn-contact">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        Contact Support
+                    </button>
+                    <button class="btn-place-order-track">
+                        Place Order
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="tracking.js"></script>
+</body>
+</html>
