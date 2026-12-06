@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <div class="container flex-between">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Tech<span>X</span>press</span>
+                </div>
+
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search for products, brand and more...">
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-btn user-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+                    <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                    <button class="icon-btn cart-btn active-cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></button>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg> All Categories</a></li>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Mobiles</a></li>
+                    <li><a href="#">Camera</a></li>
+                    <li><a href="#">Audio</a></li>
+                    <li><a href="#">Smart Home</a></li>
+                    <li><a href="#">Gaming</a></li>
+                </ul>
+                <span class="sale-text">Spring sale: up to 40% off</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container breadcrumbs">
+        <a href="#">Home</a> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg> <span class="current">Shopping Cart</span>
+    </div>
+
+    <section class="container cart-header-section">
+        <div>
+            <span class="small-title">YOUR SELECTION</span>
+            <h1 class="page-title">Your Cart</h1>
+            <p class="page-subtitle">Review your items and get ready to power up.</p>
+        </div>
+        <div class="secure-checkout-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <div>
+                <strong>Secure Checkout</strong>
+                <span>Your Data is Protected</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container cart-layout">
+
+        <div class="cart-items-area">
+            <div class="cart-toolbar">
+                <span class="items-count">3 items</span>
+                <button class="btn-clear-all">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Clear all
+                </button>
+            </div>
+
+            
+            <div class="cart-item">
+                <div class="item-image bg-wood">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop" alt="Laptop">
+                </div>
+                <div class="item-details">
+                    <span class="tag-green"><span class="dot"></span> IN STOCK</span>
+                    <h3 class="item-title">HP ZBook Firefly 15 G7 Workstation</h3>
+                    <p class="item-desc">15.6" FHD | Intel Core i7 | 16GB RAM | 512GB NVMe SSD | NVIDIA Quadro P520</p>
+                    <div class="item-price-info">
+                        <span class="unit-price-label">UNIT PRICE</span>
+                        <span class="unit-price">EGP 19,850</span>
+                        <span class="old-price">EGP 22,440</span>
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <div class="quantity-col">
+                        <span class="qty-label">QUANTITY</span>
+                        <div class="quantity-selector">
+                            <button class="qty-btn plus">+</button>
+                            <input type="text" value="1" readonly>
+                            <button class="qty-btn minus">-</button>
+                        </div>
+                    </div>
+                    <div class="total-col">
+                        <span class="total-label">TOTAL</span>
+                        <span class="total-price">EGP 19,850</span>
+                    </div>
+                    <button class="btn-remove"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                </div>
+            </div>
+
+            
+            <div class="cart-item">
+                <div class="item-image bg-yellow">
+                    <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=200&auto=format&fit=crop" alt="Earbuds">
+                </div>
+                <div class="item-details">
+                    <span class="tag-green"><span class="dot"></span> IN STOCK</span>
+                    <h3 class="item-title">Samsung Galaxy Buds Live</h3>
+                    <p class="item-desc">Active Noise Cancelling | Wireless Charging | Mystic Bronze</p>
+                    <div class="item-price-info">
+                        <span class="unit-price-label">UNIT PRICE</span>
+                        <span class="unit-price">EGP 3,450</span>
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <div class="quantity-col">
+                        <span class="qty-label">QUANTITY</span>
+                        <div class="quantity-selector">
+                            <button class="qty-btn plus">+</button>
+                            <input type="text" value="1" readonly>
+                            <button class="qty-btn minus">-</button>
+                        </div>
+                    </div>
+                    <div class="total-col">
+                        <span class="total-label">TOTAL</span>
+                        <span class="total-price">EGP 3,450</span>
+                    </div>
+                    <button class="btn-remove"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                </div>
+            </div>
+
+            
+            <div class="cart-item">
+                <div class="item-image bg-light-gray">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=200&auto=format&fit=crop" alt="Camera">
+                </div>
+                <div class="item-details">
+                    <span class="tag-green"><span class="dot"></span> IN STOCK</span>
+                    <h3 class="item-title">Canon QL17 Vintage Rangefinder Camera</h3>
+                    <p class="item-desc">40mm f/1.7 Lens | Manual Focus | Classic Film Camera</p>
+                    <div class="item-price-info">
+                        <span class="unit-price-label">UNIT PRICE</span>
+                        <span class="unit-price">EGP 8,200</span>
+                    </div>
+                </div>
+                <div class="item-actions">
+                    <div class="quantity-col">
+                        <span class="qty-label">QUANTITY</span>
+                        <div class="quantity-selector">
+                            <button class="qty-btn plus">+</button>
+                            <input type="text" value="1" readonly>
+                            <button class="qty-btn minus">-</button>
+                        </div>
+                    </div>
+                    <div class="total-col">
+                        <span class="total-label">TOTAL</span>
+                        <span class="total-price">EGP 19,850</span>
+                    </div>
+                    <button class="btn-remove"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                </div>
+            </div>
+
+            
+            <div class="promo-section">
+                <div class="promo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                </div>
+                <div class="promo-content">
+                    <h4>Have a promo code?</h4>
+                    <p>Enter your code to unlock extra saving</p>
+                    <div class="promo-input-group">
+                        <input type="text" placeholder="Enter coupon code">
+                        <button class="btn-apply">Apply code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <aside class="order-summary">
+            <div class="summary-header">
+                <div class="summary-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+                <div>
+                    <h2>Order Summary</h2>
+                    <span>3 items ready for checkout</span>
+                </div>
+            </div>
+
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>31,500 EGP</span>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated shipping</span>
+                    <span class="text-green">FREE</span>
+                </div>
+                <div class="summary-row">
+                    <span>Promo discount</span>
+                    <span class="text-orange">$0.00</span>
+                </div>
+            </div>
+
+            <div class="summary-total">
+                <div>
+                    <span class="total-label">Total</span>
+                    <span class="tax-text">Including Taxes</span>
+                </div>
+                <span class="grand-total">31,500 EGP</span>
+            </div>
+
+            <button class="btn-checkout">
+                Proceed to checkout
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+
+            <div class="secure-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Encrypted & secure checkout
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <div>
+                        <strong>256-bit SSL secured</strong>
+                        <span>Your payment details stay private</span>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="12" x2="16" y2="14"></line></svg>
+                    <div>
+                        <strong>30-day money-back guarantee</strong>
+                        <span>Easy, hassle-free returns</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="we-accept">
+                <span>WE ACCEPT</span>
+                <div class="payment-icons">
+                    <div class="pay-icon visa">VISA</div>
+                    <div class="pay-icon mc"></div>
+                    <div class="pay-icon paypal">PayPal</div>
+                    <div class="pay-icon apple"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 TechXpress. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>
