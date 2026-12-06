@@ -36,15 +36,16 @@
                         </button>
                         <div class="profile-dropdown" id="profile-dropdown" hidden>
                             <div class="dropdown-user"><span class="avatar">@initials</span><span><strong>@Model.Name</strong><small>@Model.Email</small></span></div>
-                            <a href="/Account/Profile"><span aria-hidden="true">♙</span>My Profile</a>
+                            <a asp-controller="Cart" asp-action="Cart"><span aria-hidden="true">♙</span>My Profile</a>
                             <a href="#orders"><span aria-hidden="true">⬡</span>My Orders</a>
                             <a href="#orders"><span aria-hidden="true">♧</span>Track Order</a>
-                            <a class="dropdown-signout" href="/Home/Index"><span aria-hidden="true">⇥</span>Sign Out</a>
+                            <a class="dropdown-signout" asp-controller="Account" asp-action="Logout"><span aria-hidden="true">⇥</span>Sign Out</a>
                         </div>
                     </div>
                     <a class="header-icon help-button" href="#support" aria-label="Help">?</a>
-                    <a class="header-icon cart-icon" href="/Home/Index#products" aria-label="Shopping cart">
+                    <a asp-controller="Cart" asp-action="Index" class="header-icon cart-icon" aria-label="Shopping cart">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                        <span class="cart-count" aria-live="polite">0</span>
                     </a>
                     <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 </div>
@@ -77,7 +78,7 @@
                 <nav aria-label="Profile navigation">
                     <a class="selected" href="#personal-information"><span>♙</span>Profile Settings</a>
                     <a href="#orders"><span>⬡</span>My Orders</a>
-                    <a class="sign-out" href="/Home/Index"><span>⇥</span>Sign Out</a>
+                    <a class="sign-out" asp-controller="Account" asp-action="Logout"><span>⇥</span>Sign Out</a>
                 </nav>
             </aside>
             <div class="profile-content">
@@ -119,9 +120,15 @@
                                             <td class="price">EGP @order.TotalPrice.ToString("N0")</td>
                                             <td><span class="status @statusLower">@statusStr</span></td>
                                             <td>
-                                                <a class="track-button @(isCancelled ? "disabled" : "")"
-                                                   href="#orders"
-                                                   aria-disabled="@(isCancelled ? "true" : "false")">♧ &nbsp;Track Order</a>
+                                                @if (isCancelled)
+                                                {
+                                                    <a class="track-button disabled" href="javascript:void(0)" aria-disabled="true">♧ &nbsp;Track Order</a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="track-button" asp-controller="Order" asp-action="Track" asp-route-id="@order.OrderID">♧ &nbsp;Track Order</a>
+                                                }
+
                                             </td>
                                         </tr>
                                     }

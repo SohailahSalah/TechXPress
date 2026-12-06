@@ -94,7 +94,6 @@ namespace TechXPress.Controllers
         [HttpGet]
         public async Task<IActionResult> Profile()
         {
-            // يقرأ الـ UserID من الـ Cookie لو مسجل دخول، ولو لسه مسجلش يفتح بـ 1 مؤقتاً للتجربة
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
             int currentUserId = int.TryParse(userIdClaim, out int id) ? id : 1;
 
@@ -102,7 +101,7 @@ namespace TechXPress.Controllers
             var orders = await _httpClient.GetFromJsonAsync<List<OrderDTO>>($"api/orders/user/{currentUserId}");
 
             ViewBag.Orders = orders ?? new List<OrderDTO>();
-            return View("~/Views/Profile/Profile.cshtml", user ?? new UserDTO { UserID = currentUserId });
+            return View("~/Views/Profile.cshtml", user ?? new UserDTO { UserID = currentUserId });
         }
 
         [HttpPost]
@@ -115,7 +114,6 @@ namespace TechXPress.Controllers
             return Ok();
         }
 
-        // دالة مساعدة تفك الـ JWT Token وتخزن بيانات اليوزر والـ Role في الـ Cookie
         private async Task SignInWithJwtAsync(string token)
         {
             var handler = new JwtSecurityTokenHandler();

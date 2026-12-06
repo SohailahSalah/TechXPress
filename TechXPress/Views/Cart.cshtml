@@ -1,0 +1,1119 @@
+@model List<TechXPress.Models.Cart.CartItemDTO>
+@{
+    Layout = null;
+    var totalItems = Model.Sum(i => i.Quantity);
+    var grandTotal = Model.Sum(i => i.TotalPrice);
+}
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+            :root {
+                --bg-main: #060b19;
+                --bg-card: #111827;
+                --bg-header: #0f172a;
+                --bg-input: #1e293b;
+                --primary-cyan: #06b6d4;
+                --primary-orange: #ff5722;
+                --text-white: #ffffff;
+                --text-gray: #94a3b8;
+                --text-dark: #64748b;
+                --border-color: #1e293b;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Inter', sans-serif;
+            }
+
+            body {
+                background-color: var(--bg-main);
+                color: var(--text-white);
+                overflow-x: hidden;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            ul {
+                list-style: none;
+            }
+
+            button {
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-family: inherit;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .flex-between {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .header {
+                background-color: var(--bg-header);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .header-top {
+                padding: 15px 0;
+            }
+
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .logo-icon {
+                background: linear-gradient(135deg, var(--primary-cyan), #3b82f6);
+                width: 35px;
+                height: 35px;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+            }
+
+            .logo-text {
+                font-size: 22px;
+                font-weight: 800;
+            }
+
+                .logo-text span {
+                    color: var(--primary-cyan);
+                }
+
+            .search-bar {
+                flex: 1;
+                max-width: 500px;
+                margin: 0 40px;
+                background-color: var(--bg-input);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                padding: 0 15px;
+                height: 40px;
+            }
+
+                .search-bar input {
+                    background: none;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    width: 100%;
+                    padding-left: 10px;
+                    font-size: 14px;
+                }
+
+            .header-actions {
+                display: flex;
+                gap: 15px;
+            }
+
+            .icon-btn {
+                color: var(--text-gray);
+                transition: color 0.3s;
+            }
+
+                .icon-btn:hover {
+                    color: var(--text-white);
+                }
+
+            .cart-btn.active-cart {
+                color: var(--primary-cyan);
+                background: rgba(6, 182, 212, 0.1);
+                padding: 8px;
+                border-radius: 50%;
+            }
+
+            .header-nav {
+                border-top: 1px solid var(--border-color);
+            }
+
+                .header-nav .container {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    height: 50px;
+                }
+
+            .nav-links {
+                display: flex;
+                gap: 25px;
+            }
+
+                .nav-links a {
+                    color: var(--text-gray);
+                    font-size: 14px;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: color 0.3s;
+                }
+
+                    .nav-links a:hover, .nav-links a.active {
+                        color: var(--text-white);
+                    }
+
+            .sale-text {
+                color: var(--primary-cyan);
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+
+            .breadcrumbs {
+                padding: 20px 20px;
+                font-size: 13px;
+                color: var(--text-gray);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .breadcrumbs a {
+                    color: var(--text-gray);
+                }
+
+                .breadcrumbs .current {
+                    color: var(--text-white);
+                }
+
+
+            .cart-header-section {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 20px 40px;
+            }
+
+            .small-title {
+                color: var(--primary-cyan);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .page-title {
+                font-size: 40px;
+                font-weight: 800;
+                margin-bottom: 10px;
+            }
+
+            .page-subtitle {
+                color: var(--text-gray);
+                font-size: 14px;
+            }
+
+            .secure-checkout-badge {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background-color: rgba(6, 182, 212, 0.05);
+                border: 1px solid rgba(6, 182, 212, 0.2);
+                padding: 10px 20px;
+                border-radius: 8px;
+            }
+
+                .secure-checkout-badge strong {
+                    display: block;
+                    font-size: 14px;
+                }
+
+                .secure-checkout-badge span {
+                    color: var(--text-gray);
+                    font-size: 12px;
+                }
+
+
+            .cart-layout {
+                display: flex;
+                gap: 30px;
+                padding-bottom: 60px;
+                align-items: flex-start;
+            }
+
+            .cart-items-area {
+                flex: 1;
+            }
+
+
+            .cart-toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .items-count {
+                background-color: rgba(6, 182, 212, 0.1);
+                color: var(--primary-cyan);
+                padding: 6px 12px;
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .btn-clear-all {
+                color: var(--text-gray);
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                transition: color 0.3s;
+            }
+
+                .btn-clear-all:hover {
+                    color: #ef4444;
+                }
+
+
+            .cart-item {
+                display: flex;
+                gap: 20px;
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .item-image {
+                width: 130px;
+                height: 130px;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-shrink: 0;
+            }
+
+                .item-image img {
+                    max-width: 80%;
+                    max-height: 80%;
+                    object-fit: contain;
+                    mix-blend-mode: multiply;
+                }
+
+            .bg-wood {
+                background-color: #d7c4a8;
+            }
+
+            .bg-yellow {
+                background-color: #eab308;
+            }
+
+            .bg-light-gray {
+                background-color: #e2e8f0;
+            }
+
+            .item-details {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .tag-green {
+                background-color: rgba(16, 185, 129, 0.1);
+                color: #10b981;
+                padding: 3px 8px;
+                border-radius: 4px;
+                font-size: 10px;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                margin-bottom: 8px;
+                width: fit-content;
+            }
+
+                .tag-green .dot {
+                    width: 5px;
+                    height: 5px;
+                    background-color: #10b981;
+                    border-radius: 50%;
+                }
+
+            .item-title {
+                font-size: 16px;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+            .item-desc {
+                color: var(--text-gray);
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+
+            .item-price-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .unit-price-label {
+                color: var(--text-dark);
+                font-size: 10px;
+                font-weight: 600;
+            }
+
+            .unit-price {
+                color: var(--primary-cyan);
+                font-weight: 700;
+                font-size: 14px;
+            }
+
+            .old-price {
+                color: var(--text-dark);
+                text-decoration: line-through;
+                font-size: 12px;
+            }
+
+            .item-actions {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .quantity-col, .total-col {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .qty-label, .total-label {
+                color: var(--text-dark);
+                font-size: 10px;
+                font-weight: 600;
+            }
+
+            .total-label {
+                color: var(--text-gray);
+            }
+
+            .quantity-selector {
+                display: flex;
+                align-items: center;
+                background-color: var(--bg-input);
+                border-radius: 6px;
+                border: 1px solid var(--border-color);
+                height: 36px;
+            }
+
+            .qty-btn {
+                width: 35px;
+                height: 100%;
+                color: var(--text-white);
+                font-size: 16px;
+            }
+
+            .quantity-selector input {
+                width: 40px;
+                text-align: center;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .total-price {
+                color: var(--primary-cyan);
+                font-weight: 700;
+                font-size: 16px;
+            }
+
+            .btn-remove {
+                color: var(--text-gray);
+                transition: color 0.3s;
+                padding: 10px;
+            }
+
+                .btn-remove:hover {
+                    color: #ef4444;
+                }
+
+
+            .promo-section {
+                display: flex;
+                gap: 20px;
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                padding: 25px;
+                border-radius: 12px;
+                margin-top: 30px;
+            }
+
+            .promo-icon {
+                width: 40px;
+                height: 40px;
+                background-color: rgba(6, 182, 212, 0.1);
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-shrink: 0;
+            }
+
+            .promo-content {
+                flex: 1;
+            }
+
+                .promo-content h4 {
+                    font-size: 16px;
+                    margin-bottom: 5px;
+                }
+
+                .promo-content p {
+                    color: var(--text-gray);
+                    font-size: 12px;
+                    margin-bottom: 15px;
+                }
+
+            .promo-input-group {
+                display: flex;
+                background-color: var(--bg-input);
+                border-radius: 6px;
+                padding: 4px;
+                border: 1px solid var(--border-color);
+            }
+
+                .promo-input-group input {
+                    flex: 1;
+                    background: none;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    padding: 8px 12px;
+                    font-size: 13px;
+                }
+
+            .btn-apply {
+                background-color: var(--primary-cyan);
+                color: var(--bg-main);
+                padding: 8px 20px;
+                border-radius: 4px;
+                font-weight: 700;
+                font-size: 13px;
+                transition: background 0.3s;
+            }
+
+                .btn-apply:hover {
+                    background-color: #0891b2;
+                }
+
+            .order-summary {
+                width: 380px;
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 25px;
+                flex-shrink: 0;
+            }
+
+            .summary-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 25px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .summary-icon {
+                width: 40px;
+                height: 40px;
+                background-color: rgba(6, 182, 212, 0.1);
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .summary-header h2 {
+                font-size: 18px;
+                margin-bottom: 4px;
+            }
+
+            .summary-header span {
+                color: var(--text-gray);
+                font-size: 12px;
+            }
+
+            .summary-details {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 25px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                color: var(--text-gray);
+            }
+
+            .text-green {
+                color: #10b981;
+                font-weight: 600;
+            }
+
+            .text-orange {
+                color: #f97316;
+                font-weight: 600;
+            }
+
+            .summary-total {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                margin-bottom: 25px;
+            }
+
+            .total-label {
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--text-white);
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            .tax-text {
+                color: var(--text-gray);
+                font-size: 11px;
+            }
+
+            .grand-total {
+                font-size: 26px;
+                font-weight: 800;
+                color: var(--primary-cyan);
+            }
+
+            .btn-checkout {
+                width: 100%;
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 16px;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 700;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                transition: background 0.3s, transform 0.1s;
+                margin-bottom: 15px;
+            }
+
+                .btn-checkout:hover {
+                    background-color: #e64a19;
+                }
+
+                .btn-checkout:active {
+                    transform: scale(0.98);
+                }
+
+            .secure-text {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-gray);
+                font-size: 12px;
+                margin-bottom: 25px;
+            }
+
+            .trust-badges {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 25px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .trust-badge {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+                .trust-badge strong {
+                    display: block;
+                    font-size: 12px;
+                    color: var(--text-white);
+                    margin-bottom: 2px;
+                }
+
+                .trust-badge span {
+                    color: var(--text-gray);
+                    font-size: 11px;
+                }
+
+            .we-accept span {
+                color: var(--text-gray);
+                font-size: 10px;
+                font-weight: 600;
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            .payment-icons {
+                display: flex;
+                gap: 8px;
+            }
+
+            .pay-icon {
+                height: 24px;
+                padding: 0 10px;
+                background-color: white;
+                border-radius: 4px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 10px;
+                font-weight: 800;
+                color: #0f172a;
+            }
+
+                .pay-icon.visa {
+                    color: #1a1f71;
+                }
+
+                .pay-icon.paypal {
+                    color: #003087;
+                    font-style: italic;
+                }
+
+
+            .footer {
+                padding: 30px 0;
+                border-top: 1px solid var(--border-color);
+                margin-top: 40px;
+            }
+
+            .text-center {
+                text-align: center;
+            }
+
+            .footer p {
+                color: var(--text-dark);
+                font-size: 12px;
+            }
+
+
+            @@media (max-width: 1024px) {
+                .cart-layout {
+                    flex-direction: column;
+                }
+
+                .order-summary {
+                    width: 100%;
+                }
+            }
+
+            @@media (max-width: 768px) {
+                .header-top .flex-between {
+                    flex-wrap: wrap;
+                    gap: 15px;
+                }
+
+                .search-bar {
+                    order: 3;
+                    margin: 0;
+                    max-width: 100%;
+                    width: 100%;
+                }
+
+                .cart-item {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .item-image {
+                    width: 100%;
+                    height: 200px;
+                }
+
+                .item-actions {
+                    width: 100%;
+                    justify-content: space-between;
+                    margin-top: 15px;
+                }
+
+                .cart-header-section {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 20px;
+                }
+            }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <div class="container flex-between">
+                <a asp-controller="Home" asp-action="Index" class="logo-container" style="text-decoration:none; color:inherit;">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">Tech<span>X</span>press</span>
+                </a>
+
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search for products, brand and more...">
+                </div>
+
+                <div class="header-actions">
+                    <a asp-controller="Account" asp-action="Profile" class="icon-btn user-btn" aria-label="Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="icon-btn" aria-label="Help">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </a>
+                    <a asp-controller="Cart" asp-action="Index" class="icon-btn cart-btn active-cart" aria-label="Cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a asp-controller="Home" asp-action="Index" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg> All Categories</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Laptops</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Mobiles</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Camera</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Audio</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Smart Home</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="products">Gaming</a></li>
+                </ul>
+                <span class="sale-text">Spring sale: up to 40% off</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container breadcrumbs">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span class="current">Shopping Cart</span>
+    </div>
+
+    <section class="container cart-header-section">
+        <div>
+            <span class="small-title">YOUR SELECTION</span>
+            <h1 class="page-title">Your Cart</h1>
+            <p class="page-subtitle">Review your items and get ready to power up.</p>
+        </div>
+        <div class="secure-checkout-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <div>
+                <strong>Secure Checkout</strong>
+                <span>Your Data is Protected</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container cart-layout">
+
+        <div class="cart-items-area">
+            <div class="cart-toolbar">
+                <span class="items-count" id="toolbar-items-count">@totalItems items</span>
+                @if (Model.Any())
+                {
+                    <button type="button" class="btn-clear-all" id="btn-clear-all">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        Clear all
+                    </button>
+                }
+            </div>
+
+            <div id="cart-items-list">
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="cart-item" data-cart-item-id="@item.CartItemID" data-unit-price="@item.UnitPrice">
+                            <div class="item-image bg-light-gray">
+                                <img src="@(string.IsNullOrEmpty(item.ProductImage) ? "/assets/images/products/unsplash_wBPN8aYudjI@2x.png" : item.ProductImage)" alt="@item.ProductName">
+                            </div>
+                            <div class="item-details">
+                                <span class="tag-green"><span class="dot"></span> IN STOCK</span>
+                                <h3 class="item-title">@item.ProductName</h3>
+                                <div class="item-price-info">
+                                    <span class="unit-price-label">UNIT PRICE</span>
+                                    <span class="unit-price">EGP @item.UnitPrice.ToString("N0")</span>
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="quantity-col">
+                                    <span class="qty-label">QUANTITY</span>
+                                    <div class="quantity-selector">
+                                        <button type="button" class="qty-btn plus">+</button>
+                                        <input type="text" value="@item.Quantity" readonly>
+                                        <button type="button" class="qty-btn minus">-</button>
+                                    </div>
+                                </div>
+                                <div class="total-col">
+                                    <span class="total-label">TOTAL</span>
+                                    <span class="total-price">EGP @item.TotalPrice.ToString("N0")</span>
+                                </div>
+                                <button type="button" class="btn-remove" aria-label="Remove item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div id="empty-cart-msg" style="text-align:center; padding: 40px 20px; background: #111827; border-radius: 12px; border: 1px solid #1e293b;">
+                        <h3 style="margin-bottom: 10px;">Your cart is empty</h3>
+                        <p style="color: #94a3b8; margin-bottom: 20px;">Looks like you haven't added any tech yet.</p>
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="products" style="display:inline-block; padding: 12px 24px; background: #06b6d4; color: #060b19; font-weight: 700; border-radius: 8px; text-decoration:none;">Continue Shopping</a>
+                    </div>
+                }
+            </div>
+
+            <div class="promo-section">
+                <div class="promo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                </div>
+                <div class="promo-content">
+                    <h4>Have a promo code?</h4>
+                    <p>Enter your code to unlock extra saving</p>
+                    <div class="promo-input-group">
+                        <input type="text" placeholder="Enter coupon code">
+                        <button type="button" class="btn-apply">Apply code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="order-summary">
+            <div class="summary-header">
+                <div class="summary-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+                <div>
+                    <h2>Order Summary</h2>
+                    <span id="summary-items-count">@totalItems items ready for checkout</span>
+                </div>
+            </div>
+
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">@grandTotal.ToString("N0") EGP</span>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated shipping</span>
+                    <span class="text-green">FREE</span>
+                </div>
+                <div class="summary-row">
+                    <span>Promo discount</span>
+                    <span class="text-orange">0 EGP</span>
+                </div>
+            </div>
+
+            <div class="summary-total">
+                <div>
+                    <span class="total-label">Total</span>
+                    <span class="tax-text">Including Taxes</span>
+                </div>
+                <span class="grand-total" id="summary-grand-total">@grandTotal.ToString("N0") EGP</span>
+            </div>
+
+            <a asp-controller="Order" asp-action="Checkout" class="btn-checkout" style="text-decoration:none; display:flex; justify-content:center; align-items:center; gap:8px;">
+                Proceed to checkout
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+
+            <div class="secure-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Encrypted & secure checkout
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <div>
+                        <strong>256-bit SSL secured</strong>
+                        <span>Your payment details stay private</span>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="12" x2="16" y2="14"></line></svg>
+                    <div>
+                        <strong>30-day money-back guarantee</strong>
+                        <span>Easy, hassle-free returns</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="we-accept">
+                <span>WE ACCEPT</span>
+                <div class="payment-icons">
+                    <div class="pay-icon visa">VISA</div>
+                    <div class="pay-icon mc"></div>
+                    <div class="pay-icon paypal">PayPal</div>
+                    <div class="pay-icon apple"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 TechXpress. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                function recalculateTotals() {
+                    const items = document.querySelectorAll('.cart-item');
+                    let totalQty = 0;
+                    let totalAmount = 0;
+
+                    items.forEach(item => {
+                        const unitPrice = parseFloat(item.dataset.unitPrice) || 0;
+                        const qty = parseInt(item.querySelector('.quantity-selector input').value) || 0;
+                        const itemTotal = unitPrice * qty;
+
+                        item.querySelector('.total-price').textContent = `EGP ${itemTotal.toLocaleString()}`;
+                        totalQty += qty;
+                        totalAmount += itemTotal;
+                    });
+
+                    document.getElementById('toolbar-items-count').textContent = `${totalQty} items`;
+                    document.getElementById('summary-items-count').textContent = `${totalQty} items ready for checkout`;
+                    document.getElementById('summary-subtotal').textContent = `${totalAmount.toLocaleString()} EGP`;
+                    document.getElementById('summary-grand-total').textContent = `${totalAmount.toLocaleString()} EGP`;
+
+                    if (items.length === 0) {
+                        const clearBtn = document.getElementById('btn-clear-all');
+                        if (clearBtn) clearBtn.remove();
+                        document.getElementById('cart-items-list').innerHTML = `
+                                    <div style="text-align:center; padding: 40px 20px; background: #111827; border-radius: 12px; border: 1px solid #1e293b;">
+                                        <h3 style="margin-bottom: 10px;">Your cart is empty</h3>
+                                        <p style="color: #94a3b8; margin-bottom: 20px;">Looks like you haven't added any tech yet.</p>
+                                        <a href="/Home/Index#products" style="display:inline-block; padding: 12px 24px; background: #06b6d4; color: #060b19; font-weight: 700; border-radius: 8px; text-decoration:none;">Continue Shopping</a>
+                                    </div>`;
+                    }
+                }
+
+                async function updateQuantityOnServer(cartItemId, newQty) {
+                    const res = await fetch(`/Cart/UpdateQuantity/${cartItemId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ quantity: newQty })
+                    });
+                    return res.ok;
+                }
+
+                document.querySelectorAll('.cart-item').forEach(item => {
+                    const cartItemId = item.dataset.cartItemId;
+                    const plusBtn = item.querySelector('.plus');
+                    const minusBtn = item.querySelector('.minus');
+                    const input = item.querySelector('.quantity-selector input');
+                    const removeBtn = item.querySelector('.btn-remove');
+
+                    plusBtn.addEventListener('click', async () => {
+                        let currentVal = parseInt(input.value);
+                        if (currentVal < 20) {
+                            const nextVal = currentVal + 1;
+                            if (await updateQuantityOnServer(cartItemId, nextVal)) {
+                                input.value = nextVal;
+                                recalculateTotals();
+                            }
+                        }
+                    });
+
+                    minusBtn.addEventListener('click', async () => {
+                        let currentVal = parseInt(input.value);
+                        if (currentVal > 1) {
+                            const nextVal = currentVal - 1;
+                            if (await updateQuantityOnServer(cartItemId, nextVal)) {
+                                input.value = nextVal;
+                                recalculateTotals();
+                            }
+                        }
+                    });
+
+                    removeBtn.addEventListener('click', async () => {
+                        const res = await fetch(`/Cart/Remove/${cartItemId}`, { method: 'DELETE' });
+                        if (res.ok) {
+                            item.style.opacity = '0';
+                            setTimeout(() => {
+                                item.remove();
+                                recalculateTotals();
+                            }, 250);
+                        }
+                    });
+                });
+
+                const clearAllBtn = document.getElementById('btn-clear-all');
+                if (clearAllBtn) {
+                    clearAllBtn.addEventListener('click', async () => {
+                        const res = await fetch('/Cart/Clear', { method: 'DELETE' });
+                        if (res.ok) {
+                            document.querySelectorAll('.cart-item').forEach(item => item.remove());
+                            recalculateTotals();
+                        }
+                    });
+                }
+
+                const applyBtn = document.querySelector('.btn-apply');
+                const promoInput = document.querySelector('.promo-input-group input');
+                if (applyBtn && promoInput) {
+                    applyBtn.addEventListener('click', () => {
+                        if (promoInput.value.trim() !== '') {
+                            applyBtn.textContent = 'Applied!';
+                            applyBtn.style.backgroundColor = '#10b981';
+                            setTimeout(() => {
+                                applyBtn.textContent = 'Apply code';
+                                applyBtn.style.backgroundColor = '';
+                                promoInput.value = '';
+                            }, 2000);
+                        }
+                    });
+                }
+            });
+    </script>
+</body>
+</html>
+

@@ -1,14 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using TechXPress.Models.Product;
 //using TechXPress.Models;
 
 namespace TechXPress.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly HttpClient _httpClient;
+
+        public HomeController(IHttpClientFactory httpClientFactory)
         {
-            return View();
+            _httpClient = httpClientFactory.CreateClient("TechXPressApi");
+        }
+        public async Task<IActionResult> Index()
+        {
+            var products = await _httpClient.GetFromJsonAsync<List<ProductDTO>>("api/products");
+            return View(products ?? new List<ProductDTO>());
         }
 
         public IActionResult Privacy()
