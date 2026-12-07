@@ -1,3 +1,4 @@
+@model TechXPress.Models.Payment.PaymentDTO
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="en">
@@ -383,7 +384,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                 </div>
             </div>
 
-            <a href="#" class="back-to-cart">
+            <a href="/Home/Index" class="back-to-cart">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 Back to cart
             </a>
@@ -417,7 +418,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                     </div>
                     <div class="input-group">
                         <label>Email Address</label>
-                        <input type="email" placeholder="enter your full name" required>
+                        <input type="email" placeholder="enter your email address" required>
                     </div>
                 </div>
 
@@ -478,9 +479,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                 <div class="link-column">
                     <h4>Support</h4>
                     <ul>
-                        <li><a href="#">Track Your Order</a></li>
+                        <li><a href="/Order/Track">Track Your Order</a></li>
                         <li><a href="#">Returns & Refunds</a></li>
-                        <li><a href="#">shipping Info</a></li>
+                        <li><a href="/Order/Checkout">shipping Info</a></li>
                         <li><a href="#">Warranty Policy</a></li>
                         <li><a href="#">Contact US</a></li>
                     </ul>
@@ -488,8 +489,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                 <div class="link-column">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="#">About TechXpress</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="/Home/Index">About TechXpress</a></li>
+                        <li><a href="/Home/Privacy">Privacy Policy</a></li>
                         <li><a href="#">Terms of Service</a></li>
                         <li><a href="#">Security & SSl</a></li>
                     </ul>
