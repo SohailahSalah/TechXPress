@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TechXPress.Models.Product;
 
-//[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin")]
 public class AdminProductsController : Controller
 {
     private readonly HttpClient _httpClient;
@@ -14,6 +14,7 @@ public class AdminProductsController : Controller
 
     public async Task<IActionResult> Products()
     {
+        AttachJwtToken();
         var products = await _httpClient.GetFromJsonAsync<List<ProductDTO>>("api/products");
         return View("~/Views/Admin/Products.cshtml", products ?? new List<ProductDTO>());
     }
@@ -41,7 +42,7 @@ public class AdminProductsController : Controller
 
             dto.Image = $"/assets/images/products/{fileName}";
         }
-
+        AttachJwtToken();
         var response = await _httpClient.PostAsJsonAsync("api/products", dto);
 
         if (!response.IsSuccessStatusCode)
@@ -76,7 +77,7 @@ public class AdminProductsController : Controller
 
             dto.Image = $"/assets/images/products/{fileName}";
         }
-
+        AttachJwtToken();
         var response = await _httpClient.PutAsJsonAsync($"api/products/{id}", dto);
 
         if (!response.IsSuccessStatusCode)
@@ -91,7 +92,17 @@ public class AdminProductsController : Controller
     [HttpPost]
     public async Task<IActionResult> Delete(int id)
     {
+        AttachJwtToken();
         await _httpClient.DeleteAsync($"api/products/{id}");
         return RedirectToAction(nameof(Products));
+    }
+    private void AttachJwtToken()
+    {
+        var token = HttpContext.Session.GetString("JwtToken");
+        if (!string.IsNullOrEmpty(token))
+        {
+            _httpClient.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+        }
     }
 }

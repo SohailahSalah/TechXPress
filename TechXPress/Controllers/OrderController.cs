@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Net.NetworkInformation;
 using TechXPress.Models.Account;
 using TechXPress.Models.Cart;
 using TechXPress.Models.Order;
+using System.Security.Claims;
 
 namespace TechXPress.Controllers
 {
@@ -13,10 +15,32 @@ namespace TechXPress.Controllers
         {
             _httpClient = httpClientFactory.CreateClient("TechXPressApi");
         }
+        private void AttachJwtToken()
+        {
+            var token = HttpContext.Session.GetString("JwtToken");
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+            }
+        }
+
+        private int? GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(userIdClaim) && int.TryParse(userIdClaim, out int claimUserId))
+            {
+                return claimUserId;
+            }
+
+            var sessionUserId = HttpContext.Session.GetInt32("UserID");
+            return sessionUserId.HasValue && sessionUserId.Value > 0 ? sessionUserId.Value : null;
+        }
 
         [HttpGet]
         public async Task<IActionResult> Track(int id)
         {
+            AttachJwtToken();
             var order = await _httpClient.GetFromJsonAsync<OrderDTO>($"api/orders/{id}");
             if (order == null)
                 return NotFound();
@@ -30,7 +54,13 @@ namespace TechXPress.Controllers
         [HttpGet]
         public async Task<IActionResult> Checkout()
         {
-            int userId = HttpContext.Session.GetInt32("UserID") ?? 1;
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            int userId = currentUserId.Value;
+            AttachJwtToken();
 
             var cartItems = await _httpClient.GetFromJsonAsync<List<CartItemDTO>>($"api/cart/{userId}");
             if (cartItems == null || !cartItems.Any())
@@ -47,8 +77,13 @@ namespace TechXPress.Controllers
         [HttpPost]
         public async Task<IActionResult> Checkout([FromForm] string? fullName, [FromForm] string? phone, [FromForm] string? streetAddress, [FromForm] string? city, [FromForm] bool saveAddress)
         {
-            int userId = HttpContext.Session.GetInt32("UserID") ?? 1;
-
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            int userId = currentUserId.Value;
+            AttachJwtToken();
             if (saveAddress)
             {
                 var currentUser = await _httpClient.GetFromJsonAsync<UserDTO>($"api/account/users/{userId}");

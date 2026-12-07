@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TechXPress.Models.Cart;
+using System.Security.Claims;
 
 namespace TechXPress.Controllers
 {
@@ -11,11 +12,39 @@ namespace TechXPress.Controllers
         {
             _httpClient = httpClientFactory.CreateClient("TechXPressApi");
         }
+        private void AttachJwtToken()
+        {
+            var token = HttpContext.Session.GetString("JwtToken");
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization =
+                new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+            }
+        }
+
+        private int? GetCurrentUserId()
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(userIdClaim) && int.TryParse(userIdClaim, out int claimUserId))
+            {
+                return claimUserId;
+            }
+
+            var sessionUserId = HttpContext.Session.GetInt32("UserID");
+            return sessionUserId.HasValue && sessionUserId.Value > 0 ? sessionUserId.Value : null;
+
+        }
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            int userId = HttpContext.Session.GetInt32("UserID") ?? 1;
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            int userId = currentUserId.Value;
+            AttachJwtToken();
             var cartItems = await _httpClient.GetFromJsonAsync<List<CartItemDTO>>($"api/cart/{userId}");
 
             return View("~/Views/Cart.cshtml", cartItems ?? new List<CartItemDTO>());
@@ -24,7 +53,14 @@ namespace TechXPress.Controllers
         [HttpPost]
         public async Task<IActionResult> AddToCart([FromBody] AddToCartDTO dto)
         {
-            dto.UserID = HttpContext.Session.GetInt32("UserID") ?? 1;
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return Unauthorized(new { message = "Please log in first." });
+            }
+            AttachJwtToken();
+
+            dto.UserID = currentUserId.Value;
             if (dto.Quantity <= 0) dto.Quantity = 1;
 
             var response = await _httpClient.PostAsJsonAsync("api/cart", dto);
@@ -40,6 +76,7 @@ namespace TechXPress.Controllers
         [HttpPut]
         public async Task<IActionResult> UpdateQuantity(int id, [FromBody] UpdateCartItemDTO dto)
         {
+            AttachJwtToken();
             var response = await _httpClient.PutAsJsonAsync($"api/cart/{id}", dto);
             if (!response.IsSuccessStatusCode)
                 return BadRequest(new { message = "Failed to update quantity." });
@@ -60,7 +97,13 @@ namespace TechXPress.Controllers
         [HttpDelete]
         public async Task<IActionResult> Clear()
         {
-            int userId = HttpContext.Session.GetInt32("UserID") ?? 1;
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return Unauthorized(new { message = "Please log in first." });
+            }
+            int userId = currentUserId.Value;
+            AttachJwtToken();
             var response = await _httpClient.DeleteAsync($"api/cart/clear/{userId}");
             if (!response.IsSuccessStatusCode)
                 return BadRequest(new { message = "Failed to clear cart." });
@@ -72,7 +115,13 @@ namespace TechXPress.Controllers
         [HttpGet]
         public async Task<IActionResult> GetCartCount()
         {
-            int userId = HttpContext.Session.GetInt32("UserID") ?? 1;
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return Ok(new { count = 0 });
+            }
+            int userId = currentUserId.Value;
+            AttachJwtToken();
             var cartItems = await _httpClient.GetFromJsonAsync<List<CartItemDTO>>($"api/cart/{userId}");
             int totalCount = cartItems?.Sum(i => i.Quantity) ?? 0;
 

@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text.Json;
 using TechXPress.Models.Account;
@@ -17,6 +19,16 @@ namespace TechXPress.Controllers
         public AccountController(IHttpClientFactory httpClientFactory)
         {
             _httpClient = httpClientFactory.CreateClient("TechXPressApi");
+        }
+
+        private void AttachJwtToken()
+        {
+            var token = HttpContext.Session.GetString("JwtToken");
+            if (!string.IsNullOrEmpty(token))
+            {
+                _httpClient.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+            }
         }
 
         [HttpGet]
@@ -45,10 +57,10 @@ namespace TechXPress.Controllers
                 return View(loginDto);
             }
 
-            await SignInWithJwtAsync(token);
+            var principal = await SignInWithJwtAsync(token);
 
             // لو أدمن يروح لصفحة الأدمن، ولو يوزر عادي يروح للهوم
-            if (User.IsInRole("Admin"))
+            if (principal.IsInRole("Admin"))
                 return RedirectToAction("Index", "AdminOrders");
 
             return RedirectToAction("Index", "Home");
@@ -95,8 +107,12 @@ namespace TechXPress.Controllers
         public async Task<IActionResult> Profile()
         {
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            int currentUserId = int.TryParse(userIdClaim, out int id) ? id : 1;
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int currentUserId))
+            {
+                return RedirectToAction("Login");
+            }
 
+            AttachJwtToken();
             var user = await _httpClient.GetFromJsonAsync<UserDTO>($"api/account/users/{currentUserId}");
             var orders = await _httpClient.GetFromJsonAsync<List<OrderDTO>>($"api/orders/user/{currentUserId}");
 
@@ -107,6 +123,7 @@ namespace TechXPress.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateProfile([FromBody] UserDTO updatedUser)
         {
+            AttachJwtToken();
             var response = await _httpClient.PutAsJsonAsync($"api/account/users/{updatedUser.UserID}", updatedUser);
             if (!response.IsSuccessStatusCode)
                 return BadRequest("Could not update profile.");
@@ -114,7 +131,7 @@ namespace TechXPress.Controllers
             return Ok();
         }
 
-        private async Task SignInWithJwtAsync(string token)
+        private async Task<ClaimsPrincipal> SignInWithJwtAsync(string token)
         {
             var handler = new JwtSecurityTokenHandler();
             var jwtToken = handler.ReadJwtToken(token);
@@ -141,6 +158,8 @@ namespace TechXPress.Controllers
 
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
             HttpContext.Session.SetString("JwtToken", token);
+
+            return principal;
         }
     }
 }
