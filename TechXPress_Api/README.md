@@ -19,3 +19,9 @@
 1. Run the API project from Visual Studio.
 2. Open **Swagger UI** to test the endpoints.
 3. Register or log in to get a JWT token, paste it into **Authorize**, and test protected endpoints.
+## Google OAuth & Local Setup
+
+- **MVC URL & Redirect URI:** Make sure the MVC app runs on `https://localhost:7075` and `/signin-google` is registered as an Authorized redirect URI in Google Cloud Console.
+- **Test Users:** If the Google OAuth app is in **Testing** mode, add any test Google account email under **Audience > Test users**.
+- **Database Connection:** Update `ConnectionStrings:DefaultConnection` in `TechXPress_Api/appsettings.json` to match your local SQL Server instance (e.g., `.\SQLEXPRESS`).
+-

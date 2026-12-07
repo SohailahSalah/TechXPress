@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TechXpress_Api.DTOs.Product;
 using TechXPress_Api.DTOs.Product;
 using TechXPress_Api.Interfaces;
 using TechXPress_Api.Mappers;

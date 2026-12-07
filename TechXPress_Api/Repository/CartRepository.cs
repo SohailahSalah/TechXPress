@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TechXpress_Api.DTOs.Cart;
 using TechXPress_Api.Data;
 using TechXPress_Api.DTOs.Cart;
 using TechXPress_Api.Interfaces;
@@ -44,19 +45,7 @@ namespace TechXPress_Api.Repository
             return cartItem;
         }
 
-        public async Task<CartItems?> UpdateQuantityAsync(int cartItemId, UpdateCartItemDTO updateDto)
-        {
-            var existingItem = await _context.CartItems
-                .Include(c => c.Product)
-                .FirstOrDefaultAsync(c => c.CartItemID == cartItemId);
-
-            if (existingItem == null)
-                return null;
-
-            existingItem.Quantity = updateDto.Quantity;
-            await _context.SaveChangesAsync();
-            return existingItem;
-        }
+   
 
         public async Task<CartItems?> DeleteAsync(int cartItemId)
         {
@@ -80,6 +69,20 @@ namespace TechXPress_Api.Repository
                 _context.CartItems.RemoveRange(items);
                 await _context.SaveChangesAsync();
             }
+        }
+
+        public async Task<CartItems?> UpdateQuantityAsync(int cartItemId, UpdateCartItemDTO updateDto)
+        {
+            var existingItem = await _context.CartItems
+                .Include(c => c.Product)
+                .FirstOrDefaultAsync(c => c.CartItemID == cartItemId);
+
+            if (existingItem == null)
+                return null;
+
+            existingItem.Quantity = updateDto.Quantity;
+            await _context.SaveChangesAsync();
+            return existingItem;
         }
     }
 }

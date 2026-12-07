@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TechXpress_Api.DTOs.Category;
 using TechXPress_Api.DTOs.Category;
 using TechXPress_Api.Interfaces;
 using TechXPress_Api.Mappers;

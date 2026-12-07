@@ -43,6 +43,19 @@ namespace TechXPress_Api.Controllers
             var userDto = result.User.ToUserDto();
             return Ok(new { User = userDto, Token = result.Token });
         }
+        [HttpPost("google-login")]
+        public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginDTO googleDto)
+        {
+            if (!ModelState.IsValid || string.IsNullOrWhiteSpace(googleDto.Email))
+                return BadRequest("Email is required");
+
+            var result = await _accountRepo.GoogleLoginAsync(googleDto.Email, googleDto.FullName);
+            if (!result.Success || result.User == null)
+                return BadRequest(result.Error ?? "Google login failed");
+
+            var userDto = result.User.ToUserDto();
+            return Ok(new { User = userDto, Token = result.Token });
+        }
 
         [HttpGet("users")]
         public async Task<IActionResult> GetAllUsers()
@@ -105,5 +118,10 @@ namespace TechXPress_Api.Controllers
 
             return Ok(admin.ToAdminDto());
         }
+    }
+    public class GoogleLoginDTO
+    {
+        public string Email { get; set; } = string.Empty;
+        public string? FullName { get; set; }
     }
 }

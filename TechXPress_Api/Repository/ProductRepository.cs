@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TechXpress_Api.DTOs.Product;
 using TechXPress_Api.Data;
-using TechXPress_Api.DTOs.Product;
+
 using TechXPress_Api.Interfaces;
 using TechXPress_Api.Models;
 
@@ -68,5 +69,7 @@ namespace TechXPress_Api.Repository
         {
             return await _context.Products.AnyAsync(p => p.ProductID == id);
         }
+
+        
     }
 }

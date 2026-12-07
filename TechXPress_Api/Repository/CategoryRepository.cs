@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TechXpress_Api.DTOs.Category;
 using TechXPress_Api.Data;
-using TechXPress_Api.DTOs.Category;
+
 using TechXPress_Api.Interfaces;
 using TechXPress_Api.Models;
 
@@ -31,7 +32,6 @@ namespace TechXPress_Api.Repository
             await _context.SaveChangesAsync();
             return categoryModel;
         }
-
         public async Task<Category?> UpdateAsync(int id, UpdateCategoryDTO categoryDto)
         {
             var existingCategory = await _context.Categories.FindAsync(id);
@@ -44,6 +44,7 @@ namespace TechXPress_Api.Repository
             await _context.SaveChangesAsync();
             return existingCategory;
         }
+
 
         public async Task<Category?> DeleteAsync(int id)
         {
@@ -60,5 +61,7 @@ namespace TechXPress_Api.Repository
         {
             return await _context.Categories.AnyAsync(c => c.CategoryID == id);
         }
+
+        
     }
 }

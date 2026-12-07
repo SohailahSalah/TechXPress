@@ -147,5 +147,45 @@ namespace TechXPress_Api.Repository
                 .Include(a => a.User)
                 .ToListAsync();
         }
+        public async Task<(bool Success, string? Error, User? User, string? Token)> GoogleLoginAsync(string email, string? fullName)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user == null)
+            {
+                var displayName = string.IsNullOrWhiteSpace(fullName)
+                    ? email.Split('@')[0]
+                    : fullName.Trim();
+
+                user = new User
+                {
+                    Name = displayName,
+                    UserName = email,
+                    Email = email,
+                    EmailConfirmed = true
+                };
+
+                var randomPassword = $"Google#{Guid.NewGuid():N}a1!";
+                var createResult = await _userManager.CreateAsync(user, randomPassword);
+
+                if (!createResult.Succeeded)
+                {
+                    var errors = string.Join(", ", createResult.Errors.Select(e => e.Description));
+                    return (false, errors, null, null);
+                }
+
+                if (!await _roleManager.RoleExistsAsync("User"))
+                {
+                    await _roleManager.CreateAsync(new IdentityRole<int>("User"));
+                }
+
+                await _userManager.AddToRoleAsync(user, "User");
+            }
+
+            var roles = await _userManager.GetRolesAsync(user);
+            var token = _tokenService.CreateToken(user, roles);
+
+            return (true, null, user, token);
+        }
     }
 }

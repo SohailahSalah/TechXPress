@@ -1,4 +1,5 @@
-﻿using TechXPress_Api.DTOs.Cart;
+﻿using TechXpress_Api.DTOs.Cart;
+
 using TechXPress_Api.Models;
 
 namespace TechXPress_Api.Interfaces
@@ -12,5 +13,6 @@ namespace TechXPress_Api.Interfaces
         Task<CartItems?> UpdateQuantityAsync(int cartItemId, UpdateCartItemDTO updateDto);
         Task<CartItems?> DeleteAsync(int cartItemId);
         Task ClearUserCartAsync(int userId);
+        
     }
 }
