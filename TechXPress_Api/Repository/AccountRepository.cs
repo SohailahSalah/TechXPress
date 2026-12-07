@@ -80,6 +80,25 @@ namespace TechXPress_Api.Repository
         {
             return await _userManager.FindByIdAsync(userId.ToString());
         }
+        public async Task<User?> UpdateUserAsync(int userId, UserDTO userDto)
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null)
+                return null;
+
+            user.Name = userDto.Name;
+            user.Email = userDto.Email;
+            user.UserName = userDto.Email;
+            user.PhoneNumber = userDto.PhoneNumber;
+            user.Address = userDto.Address;
+
+            var result = await _userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+                return null;
+
+            return user;
+        }
+
 
         public async Task<List<User>> GetAllUsersAsync()
         {

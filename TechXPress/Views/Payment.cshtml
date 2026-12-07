@@ -1,0 +1,516 @@
+@model TechXPress.Models.Payment.PaymentDTO
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Complete Your Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Simplified Header for Checkout -->
+    <header class="checkout-header">
+        <div class="container flex-between">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <span class="logo-text">Tech<span>X</span>press</span>
+            </div>
+
+            <div class="header-features">
+                <div class="feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Secured checkout
+                </div>
+                <div class="feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="12" x2="16" y2="14"></line></svg>
+                    Easy return
+                </div>
+                <div class="feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <div>
+                        <strong>Need help?</strong><br>
+                        <a href="#">Call US</a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/Order/Checkout" class="back-to-cart">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Back to shipping
+            </a>
+        </div>
+    </header>
+
+    <!-- Checkout Header Title -->
+    <section class="container checkout-title-section">
+        <div>
+            <span class="small-title">FINAL STEP</span>
+            <h1 class="page-title">Complete your order</h1>
+            <p class="page-subtitle">
+                You're just a few details away from your new tech.
+                @if (Model?.OrderID > 0)
+                {
+                    <span>(Order #@Model.OrderID)</span>
+                }
+            </p>
+        </div>
+        <div class="secure-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <div>
+                <strong>Secure Checkout</strong>
+                <span>Your Data is Protected</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Payment Layout -->
+    <main class="container checkout-layout">
+        <!-- Left Side: Payment Methods -->
+        <div class="checkout-form-area">
+            <div class="form-card payment-card">
+                <div class="form-card-header">
+                    <div class="header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    </div>
+                    <div>
+                        <h2>Payment Method</h2>
+                        <p>All transaction are secure and encrypted</p>
+                    </div>
+                    <span class="required-text">* Required fields</span>
+                </div>
+
+                <div class="payment-methods-container">
+                    <!-- Credit Card Option (Active) -->
+                    <div class="payment-option active" id="option-card">
+                        <div class="option-header">
+                            <div class="radio-circle active"></div>
+                            <div class="option-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                            </div>
+                            <div class="option-info">
+                                <h3>Credit / Debit Card</h3>
+                                <p>Visa, MasterCard and Meza</p>
+                            </div>
+                            <div class="card-logos">
+                                <img src="~/images/visa.svg" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg'" alt="Visa">
+                                <div class="mc-logo"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card Details Form (Visible when active) -->
+                        <div class="card-details-form">
+                            <div class="input-group">
+                                <label>Cardholder Name <span class="req">*</span></label>
+                                <input type="text" id="cardHolderName" placeholder="e.g. Ola Abdelmonem">
+                            </div>
+                            <div class="input-group">
+                                <label>Card Number <span class="req">*</span></label>
+                                <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group half">
+                                    <label>Expiry Date <span class="req">*</span></label>
+                                    <input type="text" id="expiryDate" placeholder="MM / YY" maxlength="5">
+                                </div>
+                                <div class="input-group half">
+                                    <label>CVV <span class="req">*</span></label>
+                                    <input type="text" id="cvv" placeholder="..." maxlength="4">
+                                </div>
+                            </div>
+
+                            <div class="security-note">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                Your card data never touches our server
+                            </div>
+                            <div id="paymentFeedback" style="display:none; margin-top:15px; padding:12px 16px; border-radius:8px; font-size:13px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cash on Delivery Option -->
+                    <div class="payment-option" id="option-cod">
+                        <div class="option-header">
+                            <div class="radio-circle"></div>
+                            <div class="option-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            </div>
+                            <div class="option-info">
+                                <h3>Cash on Delivery</h3>
+                                <p>Pay when your order arrive</p>
+                            </div>
+                            <span class="fee-text">+EGP 20 fee</span>
+                        </div>
+                    </div>
+
+                    <!-- Digital Wallets Option -->
+                    <div class="payment-option" id="option-wallet">
+                        <div class="option-header">
+                            <div class="radio-circle"></div>
+                            <div class="option-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"></path><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path></svg>
+                            </div>
+                            <div class="option-info">
+                                <h3>Pay mob / Digital Wallets</h3>
+                                <p>Vodafone Cash, Orange Cash and more</p>
+                            </div>
+                            <span class="instant-text">INSTANT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Order Summary -->
+        <aside class="checkout-summary">
+            <div class="summary-header">
+                <div class="summary-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+                <div>
+                    <h2>Order Summary</h2>
+                    <span>3 items ready for checkout</span>
+                </div>
+                <button class="btn-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+            </div>
+
+            <div class="summary-items">
+                <!-- Item 1 -->
+                <div class="summary-item">
+                    <div class="item-img bg-yellow">
+                        <img src="~/images/earbuds.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=100&auto=format&fit=crop'" alt="Earbuds">
+                        <span class="item-qty">1</span>
+                    </div>
+                    <div class="item-info">
+                        <h4>Samsung Galaxy Buds Live</h4>
+                        <p>16GB/512GB ssd<br>Qty:1</p>
+                    </div>
+                    <span class="item-price">EGP 3,450</span>
+                </div>
+                <!-- Item 2 -->
+                <div class="summary-item">
+                    <div class="item-img bg-wood">
+                        <img src="~/images/laptop-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=100&auto=format&fit=crop'" alt="Laptop">
+                        <span class="item-qty">1</span>
+                    </div>
+                    <div class="item-info">
+                        <h4>Samsung Galaxy Buds Live</h4>
+                        <p>16GB/512GB ssd<br>Qty:1</p>
+                    </div>
+                    <span class="item-price">EGP 3,450</span>
+                </div>
+                <!-- Item 3 -->
+                <div class="summary-item">
+                    <div class="item-img bg-light-gray">
+                        <img src="~/images/camera.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=100&auto=format&fit=crop'" alt="Camera">
+                        <span class="item-qty">1</span>
+                    </div>
+                    <div class="item-info">
+                        <h4>Samsung Galaxy Buds Live</h4>
+                        <p>16GB/512GB ssd<br>Qty:1</p>
+                    </div>
+                    <span class="item-price">EGP 3,450</span>
+                </div>
+            </div>
+
+            <div class="summary-totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span>@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
+                </div>
+                <div class="total-row">
+                    <span>Estimated shipping</span>
+                    <span class="text-green">FREE</span>
+                </div>
+                <div class="total-row">
+                    <span>Promo discount</span>
+                    <span class="text-orange">$0.00</span>
+                </div>
+            </div>
+
+            <div class="summary-grand-total">
+                <div>
+                    <span class="label">Total</span>
+                    <span class="tax">Including Taxes</span>
+                </div>
+                <span class="amount">@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
+            </div>
+
+            <!-- Active Place Order Button -->
+            <button class="btn-place-order active" id="placeOrderBtn">
+                Place Order
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+
+            <div class="secure-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Encrypted & secure checkout
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <div>
+                        <strong>256-bit SSL secured</strong>
+                        <span>Your payment details stay private</span>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="12" x2="16" y2="14"></line></svg>
+                    <div>
+                        <strong>30-day money-back guarantee</strong>
+                        <span>Easy, hassle-free returns</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="we-accept-row">
+                <span>WE ACCEPT</span>
+                <div class="payment-icons">
+                    <div class="pay-icon visa">VISA</div>
+                    <div class="pay-icon mc"></div>
+                    <div class="pay-icon paypal">P</div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Full Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <span class="logo-text">Tech<span>X</span>press</span>
+                    </div>
+                    <p>Your ultimate destination for next-gen tech, laptops, and smart gadgets.</p>
+                </div>
+
+                <div class="footer-subscribe">
+                    <div class="input-wrapper">
+                        <input type="email" placeholder="enter your email">
+                        <button class="btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Laptops & Workstations</a></li>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Audio & Headphones</a></li>
+                        <li><a href="#">Smart Watches</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Track Your Order</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Warranty Policy</a></li>
+                        <li><a href="#">Contact US</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About TechXpress</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Security & SSL</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechXpress. All rights reserved.</p>
+                <div class="security-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    256 bit SSL Secured
+                </div>
+                <div class="payment-methods">
+                    <span class="pay-icon">VISA</span>
+                    <span class="pay-icon mc"></span>
+                    <span class="pay-icon paypal">P</span>
+                    <span class="pay-icon apple"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+            document.addEventListener('DOMContentLoaded', () => {
+
+                // 1. وظيفة تبديل طرق الدفع (Radio Buttons)
+                const paymentOptions = document.querySelectorAll('.payment-option');
+
+                paymentOptions.forEach(option => {
+                    option.addEventListener('click', function () {
+                        paymentOptions.forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+
+                const cardNumberInput = document.getElementById('cardNumber');
+                if (cardNumberInput) {
+                    cardNumberInput.addEventListener('input', function (e) {
+                        let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                        let formattedValue = '';
+
+                        for (let i = 0; i < value.length; i++) {
+                            if (i > 0 && i % 4 === 0) {
+                                formattedValue += ' ';
+                            }
+                            formattedValue += value[i];
+                        }
+
+                        e.target.value = formattedValue;
+                    });
+                }
+
+                const expiryInput = document.getElementById('expiryDate');
+                if (expiryInput) {
+                    expiryInput.addEventListener('input', function (e) {
+                        let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+
+                        if (value.length > 2) {
+                            value = value.substring(0, 2) + ' / ' + value.substring(2, 4);
+                        }
+
+                        e.target.value = value;
+                    });
+                }
+
+                const placeOrderBtn = document.getElementById('placeOrderBtn');
+                const paymentFeedback = document.getElementById('paymentFeedback');
+
+                if (placeOrderBtn) {
+                    placeOrderBtn.addEventListener('click', async () => {
+                        const isCardSelected = document.getElementById('option-card').classList.contains('active');
+                        const originalText = placeOrderBtn.innerHTML;
+
+                        // لو المستخدم اختار Cash on Delivery أو Wallet
+                        if (!isCardSelected) {
+                            placeOrderBtn.innerHTML = 'Order Placed Successfully!';
+                            placeOrderBtn.style.backgroundColor = '#10b981';
+                            setTimeout(() => {
+                                window.location.href = '/Home/Success';
+                            }, 1200);
+                            return;
+                        }
+
+                        const cardHolderName = document.getElementById('cardHolderName')?.value.trim() || 'TechXpress Customer';
+                        const cardNumber = document.getElementById('cardNumber').value.trim();
+                        const expiryDate = document.getElementById('expiryDate').value.replace(/\s+/g, '');
+                        const cvv = document.getElementById('cvv').value.trim();
+
+                        if (!cardNumber || !expiryDate || !cvv) {
+                            paymentFeedback.style.display = 'block';
+                            paymentFeedback.style.backgroundColor = 'rgba(239, 68, 68, 0.15)';
+                            paymentFeedback.style.border = '1px solid #ef4444';
+                            paymentFeedback.style.color = '#fca5a5';
+                            paymentFeedback.innerHTML = 'Please fill in all required card details.';
+                            return;
+                        }
+
+                        placeOrderBtn.innerHTML = 'Processing Payment...';
+                        placeOrderBtn.disabled = true;
+                        placeOrderBtn.style.opacity = '0.7';
+                        paymentFeedback.style.display = 'none';
+
+                        const payload = {
+                            orderID: @(Model?.OrderID > 0 ? Model.OrderID : (ViewBag.OrderId ?? 1)),
+                            cardHolderName: cardHolderName,
+                            cardNumber: cardNumber,
+                            expiryDate: expiryDate,
+                            cvv: cvv,
+                            amount: @(Model?.Amount > 0 ? Model.Amount : (ViewBag.TotalAmount ?? 31500))
+                        };
+
+                        try {
+                            const response = await fetch('https://localhost:7131/api/Payments/process-visa', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+
+                            const data = await response.json();
+
+                            if (response.ok && data.success) {
+                                placeOrderBtn.innerHTML = 'Payment Approved!';
+                                placeOrderBtn.style.backgroundColor = '#10b981';
+                                placeOrderBtn.style.opacity = '1';
+
+                                paymentFeedback.style.display = 'block';
+                                paymentFeedback.style.backgroundColor = 'rgba(16, 185, 129, 0.15)';
+                                paymentFeedback.style.border = '1px solid #10b981';
+                                paymentFeedback.style.color = '#6ee7b7';
+                                paymentFeedback.innerHTML = `
+                                    <strong>${data.message}</strong><br/>
+                                    Transaction ID: <code>${data.transactionId}</code> (${data.maskedCard})
+                                `;
+
+                                setTimeout(() => {
+                                    window.location.href = '/Home/Success';
+                                }, 1800);
+                            } else {
+                                throw new Error(data.message || 'Card declined by bank.');
+                            }
+                        } catch (error) {
+                            placeOrderBtn.innerHTML = originalText;
+                            placeOrderBtn.disabled = false;
+                            placeOrderBtn.style.opacity = '1';
+
+                            paymentFeedback.style.display = 'block';
+                            paymentFeedback.style.backgroundColor = 'rgba(239, 68, 68, 0.15)';
+                            paymentFeedback.style.border = '1px solid #ef4444';
+                            paymentFeedback.style.color = '#fca5a5';
+                            paymentFeedback.innerHTML = `<strong>Payment Failed:</strong> ${error.message}`;
+                        }
+                    });
+                }
+
+                const subscribeBtn = document.querySelector('.btn-subscribe');
+                const emailInput = document.querySelector('.input-wrapper input');
+
+                if (subscribeBtn && emailInput) {
+                    subscribeBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (emailInput.value.trim() !== '') {
+                            subscribeBtn.textContent = 'Subscribed!';
+                            subscribeBtn.style.backgroundColor = '#10b981';
+                            emailInput.value = '';
+
+                            setTimeout(() => {
+                                subscribeBtn.textContent = 'Subscribe';
+                                subscribeBtn.style.backgroundColor = '';
+                            }, 2000);
+                        }
+                    });
+                }
+            });
+    </script>
+</body>
+</html>
