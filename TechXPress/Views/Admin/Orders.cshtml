@@ -26,7 +26,7 @@
             <a asp-controller="Admin" asp-action="Orders"><span class="nav-icon">⬡</span>Admins</a>
         </nav>
         <div class="admin-account"><span class="admin-avatar">AD</span><span><strong>Admin</strong><small>admin@techxpress.com</small></span></div>
-        <a class="admin-signout" asp-controller="Home" asp-action="Index"><span>⇥</span>Sign Out</a>
+        <a class="admin-signout" asp-controller="Account" asp-action="Logout"><span>⇥</span>Sign Out</a>
     </aside>
     <main class="admin-main">
       <button class="admin-menu-toggle" type="button" aria-label="Open admin navigation" aria-expanded="false">☰</button>
@@ -44,7 +44,14 @@
                 <div><h2 id="orders-heading">All Orders</h2><p>Order &amp; Payment tables · <span id="orders-total">@(Model?.Count ?? 0)</span> orders</p></div>
           <div class="table-filters">
             <label class="admin-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="Search by order ID or customer..." aria-label="Search orders"></label>
-            <select id="order-status-filter" aria-label="Filter by order status"><option value="all">All Statuses</option><option>Pending</option><option>Shipped</option><option>Delivered</option></select>
+            <select id="order-status-filter" aria-label="Filter by order status">
+               <option value="all">All Statuses</option>
+               <option>Pending</option>
+               <option>Processing</option>
+               <option>Shipped</option>
+               <option>Delivered</option>
+               <option>Cancelled</option>
+            </select>
           </div>
         </div>
         <div class="table-scroll">
@@ -80,8 +87,10 @@
                                     <span class="status-dot"></span>
                                     <select aria-label="Order @order.OrderID status">
                                         <option value="Pending" selected="@(statusStr == "Pending")">Pending</option>
+                                        <option value="Processing" selected="@(statusStr == "Processing")">Processing</option>
                                         <option value="Shipped" selected="@(statusStr == "Shipped")">Shipped</option>
                                         <option value="Delivered" selected="@(statusStr == "Delivered")">Delivered</option>
+                                        <option value="Cancelled" selected="@(statusStr == "Cancelled")">Cancelled</option>
                                     </select>
                                 </label>
                             </td>
@@ -92,7 +101,14 @@
           </table>
           <p class="table-empty" id="orders-empty" @(Model != null && Model.Any() ? "hidden" : "")>No orders found.</p>
          </div>
-        <span id="orders-showing">Showing @(Model?.Count ?? 0) orders</span>
+        <div class="table-pagination">
+    <span id="orders-showing">
+        Showing @(Model?.Count ?? 0) orders
+    </span>
+
+    <div class="pagination-controls" id="orders-pagination">
+    </div>
+</div>
         </section>
     </main>
     <script src="~/js/admin.js"></script>
