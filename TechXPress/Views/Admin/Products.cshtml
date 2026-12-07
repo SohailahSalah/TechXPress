@@ -20,13 +20,13 @@
         <span class="admin-console">ADMIN CONSOLE</span>
         <nav class="admin-navigation">
             <a asp-controller="Admin" asp-action="Orders"><span class="nav-icon">▦</span>Overview</a>
-            <a asp-controller="Admin" asp-action="Orders"><span class="nav-icon">▣</span>Orders</a>
-            <a class="active" asp-controller="AdminProducts" asp-action="Index"><span class="nav-icon">⬡</span>Products</a>
+            <a asp-controller="AdminOrders" asp-action="Orders"><span class="nav-icon">▣</span>Orders</a>
+            <a class="active" asp-controller="AdminProducts" asp-action="Products"><span class="nav-icon">⬡</span>Products</a>
             <a asp-controller="AdminProducts" asp-action="Index"><span class="nav-icon">◇</span>Categories</a>
             <a asp-controller="Admin" asp-action="Orders"><span class="nav-icon">⬡</span>Admins</a>
         </nav>
         <div class="admin-account"><span class="admin-avatar">AD</span><span><strong>Admin</strong><small>admin@techxpress.com</small></span></div>
-        <a class="admin-signout" asp-controller="Home" asp-action="Index"><span>⇥</span>Sign Out</a>
+        <a class="admin-signout" asp-controller="Account" asp-action="Logout"><span>⇥</span>Sign Out</a>
     </aside>
     <main class="admin-main">
         <button class="admin-menu-toggle" type="button" aria-label="Open admin navigation" aria-expanded="false">☰</button>
