@@ -1,3 +1,4 @@
+@model TechXPress.Models.Product.ProductDTO
 @{ Layout = null; }
 <!DOCTYPE html>
 <html lang="en">
@@ -938,7 +939,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
     <!-- Breadcrumbs -->
     <div class="container breadcrumbs">
-        <a href="#">Home</a> <span>/</span> <a href="#">Laptops</a> <span>/</span> <a href="#">HP</a> <span>/</span> <span class="current">HP ZBook Firefly 15 G7</span>
+        <a href="#">Home</a> <span>/</span> <a href="#">@Model.CategoryName</a> <span>/</span> <a href="#">HP</a> <span>/</span> <span class="current">@Model.Name</span>
     </div>
 
     <!-- Product Main Section -->
@@ -947,7 +948,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
         <div class="product-gallery">
             <div class="main-image bg-light-brown">
                 <button class="zoom-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-                <img src="~/images/laptop-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop'" alt="HP ZBook" id="mainProductImage">
+                <img src="@(string.IsNullOrEmpty(Model.Image) ? Url.Content("~/images/laptop-1.jpg") : Model.Image)" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop'" alt="@Model.Name" id="mainProductImage">
                 <span class="image-counter">1/4</span>
             </div>
             <div class="thumbnail-list">
@@ -962,11 +963,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
         <div class="product-details">
             <div class="tags-row">
                 <span class="tag-green"><span class="dot"></span> IN STOCK</span>
-                <span class="tag-gray">HP</span>
+                <span class="tag-gray">@Model.CategoryName</span>
             </div>
             
-            <h1 class="product-title">HP ZBook Firefly 15 G7 Workstation</h1>
-            <p class="product-desc">Enterprise-grade performance in a thin, mobile design built for creators, engineers and power users.</p>
+            <h1 class="product-title">@Model.Name</h1>
+            <p class="product-desc">@Model.Description</p>
             
             <div class="rating-row">
                 <span class="stars">★★★★★</span>
@@ -978,7 +979,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
             <div class="price-box">
                 <span class="price-label">TECHXPRESS PRICE</span>
                 <div class="price-values">
-                    <span class="current-price">EGP 19,850</span>
+                    <span class="current-price">EGP @Model.Price.ToString("N0").</span>
                     <span class="old-price">EGP 22,500</span>
                     <span class="save-badge">Save 12%</span>
                 </div>
@@ -1327,17 +1328,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
    
     const addToCartBtn = document.getElementById('addToCartBtn');
-    
-    addToCartBtn.addEventListener('click', function() {
-        const originalText = this.innerHTML;
-        this.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ADDED TO CART`;
-        this.style.backgroundColor = '#10b981'; // لون أخضر
-        
-        setTimeout(() => {
-            this.innerHTML = originalText;
-            this.style.backgroundColor = '';
-        }, 2000);
-    });
+
+addToCartBtn.addEventListener('click', async function () {
+    const productId = @Model.ProductID;
+    const quantity = parseInt(document.getElementById('qtyInput').value) || 1;
+    const originalText = this.innerHTML;
+
+    this.disabled = true;
+
+    try {
+        const response = await fetch('/Cart/AddToCart', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                productID: productId,
+                quantity: quantity
+            })
+        });
+
+        if (response.ok) {
+            this.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ADDED TO CART`;
+            this.style.backgroundColor = '#10b981';
+
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.backgroundColor = '';
+                this.disabled = false;
+            }, 2000);
+        } else {
+            alert('تعذر إضافة المنتج إلى السلة');
+            this.disabled = false;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('حدث خطأ أثناء الاتصال بالسيرفر');
+        this.disabled = false;
+    }
+});
 
     
     const wishlistBtn = document.querySelector('.btn-wishlist');

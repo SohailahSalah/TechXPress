@@ -1,4 +1,6 @@
-@{ Layout = null; }
+@{
+    Layout = null;
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,349 +9,502 @@
     <title>TechXpress - Get in Touch</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-:root {
-    --bg-main: #060b19;
-    --bg-card: #111827;
-    --bg-input: #0f172a;
-    --primary-cyan: #06b6d4;
-    --primary-orange: #ff5722;
-    --text-white: #ffffff;
-    --text-gray: #94a3b8;
-    --text-dark: #64748b;
-    --border-color: #1e293b;
-}
+            :root {
+                --bg-main: #060b19;
+                --bg-card: #111827;
+                --bg-input: #0f172a;
+                --primary-cyan: #06b6d4;
+                --primary-orange: #ff5722;
+                --text-white: #ffffff;
+                --text-gray: #94a3b8;
+                --text-dark: #64748b;
+                --border-color: #1e293b;
+            }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
-}
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Inter', sans-serif;
+            }
 
-body {
-    background-color: var(--bg-main);
-    color: var(--text-white);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-}
+            body {
+                background-color: var(--bg-main);
+                color: var(--text-white);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+            }
 
-a { text-decoration: none; color: inherit; }
-ul { list-style: none; }
-button { cursor: pointer; border: none; background: none; font-family: inherit; }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
+            ul {
+                list-style: none;
+            }
 
-.flex-between {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+            button {
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-family: inherit;
+            }
 
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
 
-.checkout-header {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.logo-icon {
-    background: linear-gradient(135deg, var(--primary-cyan), #3b82f6);
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
-}
-
-.logo-text { font-size: 24px; font-weight: 800; }
-.logo-text span { color: var(--primary-cyan); }
-
-.header-features { display: flex; gap: 30px; align-items: center; }
-.feature { display: flex; align-items: center; gap: 8px; color: var(--text-gray); font-size: 13px; }
-.feature div { display: flex; flex-direction: column; line-height: 1.2; }
-.feature strong { color: var(--text-white); font-size: 13px; }
-.feature a { color: var(--primary-cyan); font-size: 12px; }
-
-.back-to-cart {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text-gray);
-    font-size: 14px;
-    transition: color 0.3s;
-}
-.back-to-cart:hover { color: var(--text-white); }
-
-.contact-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 60px;
-    padding-bottom: 80px;
-}
-
-.contact-header {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.small-title {
-    color: var(--primary-cyan);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    display: block;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-.page-title { font-size: 48px; font-weight: 800; margin-bottom: 15px; letter-spacing: -0.5px; }
-.page-subtitle { color: var(--text-gray); font-size: 15px; }
-
-.contact-form-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    width: 100%;
-    max-width: 800px;
-    padding: 40px;
-}
-
-.card-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 35px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.header-icon {
-    width: 45px;
-    height: 45px;
-    background-color: rgba(6, 182, 212, 0.1);
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.header-text h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
-.header-text p { color: var(--text-gray); font-size: 13px; }
+            .flex-between {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
 
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
+            .checkout-header {
+                padding: 20px 0;
+                border-bottom: 1px solid var(--border-color);
+            }
 
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
 
-.input-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: 500;
-    margin-bottom: 10px;
-}
+            .logo-icon {
+                background: linear-gradient(135deg, var(--primary-cyan), #3b82f6);
+                width: 38px;
+                height: 38px;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+            }
 
-.input-group input, 
-.input-group textarea {
-    width: 100%;
-    background-color: var(--bg-input);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 16px;
-    color: var(--text-white);
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.3s;
-    font-family: inherit;
-}
+            .logo-text {
+                font-size: 24px;
+                font-weight: 800;
+            }
 
-.input-group input::placeholder, 
-.input-group textarea::placeholder {
-    color: #475569;
-}
+                .logo-text span {
+                    color: var(--primary-cyan);
+                }
 
-.input-group input:focus, 
-.input-group textarea:focus {
-    border-color: var(--primary-cyan);
-}
+            .header-features {
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
 
-.input-group textarea {
-    resize: vertical;
-    min-height: 160px;
-}
+            .feature {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-gray);
+                font-size: 13px;
+            }
 
-.btn-send-message {
-    width: 100%;
-    background-color: var(--primary-orange);
-    color: white;
-    padding: 18px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 700;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    transition: background-color 0.3s, transform 0.1s;
-    margin-top: 10px;
-}
+                .feature div {
+                    display: flex;
+                    flex-direction: column;
+                    line-height: 1.2;
+                }
 
-.btn-send-message:hover { background-color: #e64a19; }
-.btn-send-message:active { transform: scale(0.98); }
+                .feature strong {
+                    color: var(--text-white);
+                    font-size: 13px;
+                }
+
+                .feature a {
+                    color: var(--primary-cyan);
+                    font-size: 12px;
+                }
+
+            .back-to-cart {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                color: var(--text-gray);
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+                .back-to-cart:hover {
+                    color: var(--text-white);
+                }
+
+            .contact-main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 60px;
+                padding-bottom: 80px;
+            }
+
+            .contact-header {
+                text-align: center;
+                margin-bottom: 50px;
+            }
+
+            .small-title {
+                color: var(--primary-cyan);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                display: block;
+                margin-bottom: 15px;
+                text-transform: uppercase;
+            }
+
+            .page-title {
+                font-size: 48px;
+                font-weight: 800;
+                margin-bottom: 15px;
+                letter-spacing: -0.5px;
+            }
+
+            .page-subtitle {
+                color: var(--text-gray);
+                font-size: 15px;
+            }
+
+            .contact-form-card {
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                width: 100%;
+                max-width: 800px;
+                padding: 40px;
+            }
+
+            .card-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 35px;
+                padding-bottom: 25px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .header-icon {
+                width: 45px;
+                height: 45px;
+                background-color: rgba(6, 182, 212, 0.1);
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-shrink: 0;
+            }
+
+            .header-text h2 {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+
+            .header-text p {
+                color: var(--text-gray);
+                font-size: 13px;
+            }
 
 
-.footer {
-    background-color: var(--bg-main);
-    border-top: 1px solid var(--border-color);
-    padding: 60px 0 20px;
-}
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
 
-.footer-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--border-color);
-}
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
 
-.footer-brand { max-width: 300px; }
-.footer-brand p { color: var(--text-gray); font-size: 13px; margin-top: 15px; line-height: 1.6; }
-.footer-subscribe { flex: 1; max-width: 400px; }
+            .input-group label {
+                display: block;
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 10px;
+            }
 
-.input-wrapper { 
-    display: flex; 
-    background-color: var(--bg-input); 
-    border-radius: 8px; 
-    padding: 5px; 
-    border: 1px solid var(--border-color); 
-}
-.input-wrapper input { flex: 1; background: none; border: none; outline: none; color: white; padding: 10px 15px; font-size: 14px; }
-.btn-subscribe { background-color: var(--primary-orange); color: white; padding: 10px 20px; border-radius: 6px; font-weight: 600; transition: background 0.3s; }
-.btn-subscribe:hover { background-color: #e64a19; }
+            .input-group input,
+            .input-group textarea {
+                width: 100%;
+                background-color: var(--bg-input);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 16px;
+                color: var(--text-white);
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.3s;
+                font-family: inherit;
+            }
 
-.footer-socials { display: flex; gap: 15px; margin-bottom: 40px; }
-.footer-socials a {
-    width: 35px;
-    height: 35px;
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--text-gray);
-    transition: all 0.3s;
-}
-.footer-socials a:hover { color: var(--primary-cyan); border-color: var(--primary-cyan); }
+                .input-group input::placeholder,
+                .input-group textarea::placeholder {
+                    color: #475569;
+                }
 
-.footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 40px; }
-.link-column h4 { font-size: 16px; margin-bottom: 20px; }
-.link-column ul { display: flex; flex-direction: column; gap: 12px; }
-.link-column a { color: var(--text-gray); font-size: 13px; transition: color 0.3s; }
-.link-column a:hover { color: var(--text-white); }
+                .input-group input:focus,
+                .input-group textarea:focus {
+                    border-color: var(--primary-cyan);
+                }
 
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-    color: var(--text-dark);
-    font-size: 12px;
-}
+            .input-group textarea {
+                resize: vertical;
+                min-height: 160px;
+            }
 
-.security-badge { display: flex; align-items: center; gap: 8px; color: var(--text-gray); }
-.payment-methods { display: flex; gap: 10px; }
+            .btn-send-message {
+                width: 100%;
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 18px;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 700;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                transition: background-color 0.3s, transform 0.1s;
+                margin-top: 10px;
+            }
 
-.pay-icon {
-    height: 24px;
-    width: 36px;
-    background-color: white;
-    border-radius: 4px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 10px;
-    font-weight: 800;
-    color: #0f172a;
-}
-.pay-icon.visa { color: #1a1f71; }
-.pay-icon.mc { background: linear-gradient(90deg, #eb001b 50%, #f79e1b 50%); }
-.pay-icon.paypal { color: #003087; font-style: italic; font-size: 12px; }
-.pay-icon.apple { background: white; }
+                .btn-send-message:hover {
+                    background-color: #e64a19;
+                }
 
-@@media (max-width: 768px) {
-    .checkout-header .flex-between {
-        flex-direction: column;
-        gap: 20px;
-    }
-    
-    .header-features {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    
-    .page-title {
-        font-size: 36px;
-    }
-    
-    .contact-form-card {
-        padding: 25px;
-    }
-    
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer-top {
-        flex-direction: column;
-        gap: 20px;
-        align-items: flex-start;
-    }
-    
-    .footer-subscribe {
-        max-width: 100%;
-        width: 100%;
-    }
-    
-    .footer-links {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+                .btn-send-message:active {
+                    transform: scale(0.98);
+                }
 
-@@media (max-width: 480px) {
-    .footer-links {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer-bottom {
-        flex-direction: column;
-        gap: 15px;
-    }
-}
+
+            .footer {
+                background-color: var(--bg-main);
+                border-top: 1px solid var(--border-color);
+                padding: 60px 0 20px;
+            }
+
+            .footer-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 40px;
+                padding-bottom: 30px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .footer-brand {
+                max-width: 300px;
+            }
+
+                .footer-brand p {
+                    color: var(--text-gray);
+                    font-size: 13px;
+                    margin-top: 15px;
+                    line-height: 1.6;
+                }
+
+            .footer-subscribe {
+                flex: 1;
+                max-width: 400px;
+            }
+
+            .input-wrapper {
+                display: flex;
+                background-color: var(--bg-input);
+                border-radius: 8px;
+                padding: 5px;
+                border: 1px solid var(--border-color);
+            }
+
+                .input-wrapper input {
+                    flex: 1;
+                    background: none;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    padding: 10px 15px;
+                    font-size: 14px;
+                }
+
+            .btn-subscribe {
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 6px;
+                font-weight: 600;
+                transition: background 0.3s;
+            }
+
+                .btn-subscribe:hover {
+                    background-color: #e64a19;
+                }
+
+            .footer-socials {
+                display: flex;
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+
+                .footer-socials a {
+                    width: 35px;
+                    height: 35px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: var(--text-gray);
+                    transition: all 0.3s;
+                }
+
+                    .footer-socials a:hover {
+                        color: var(--primary-cyan);
+                        border-color: var(--primary-cyan);
+                    }
+
+            .footer-links {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            .link-column h4 {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .link-column ul {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .link-column a {
+                color: var(--text-gray);
+                font-size: 13px;
+                transition: color 0.3s;
+            }
+
+                .link-column a:hover {
+                    color: var(--text-white);
+                }
+
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 20px;
+                border-top: 1px solid var(--border-color);
+                color: var(--text-dark);
+                font-size: 12px;
+            }
+
+            .security-badge {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-gray);
+            }
+
+            .payment-methods {
+                display: flex;
+                gap: 10px;
+            }
+
+            .pay-icon {
+                height: 24px;
+                width: 36px;
+                background-color: white;
+                border-radius: 4px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 10px;
+                font-weight: 800;
+                color: #0f172a;
+            }
+
+                .pay-icon.visa {
+                    color: #1a1f71;
+                }
+
+                .pay-icon.mc {
+                    background: linear-gradient(90deg, #eb001b 50%, #f79e1b 50%);
+                }
+
+                .pay-icon.paypal {
+                    color: #003087;
+                    font-style: italic;
+                    font-size: 12px;
+                }
+
+                .pay-icon.apple {
+                    background: white;
+                }
+
+            @@media (max-width: 768px) {
+                .checkout-header .flex-between {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .header-features {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+
+                .page-title {
+                    font-size: 36px;
+                }
+
+                .contact-form-card {
+                    padding: 25px;
+                }
+
+                .form-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-top {
+                    flex-direction: column;
+                    gap: 20px;
+                    align-items: flex-start;
+                }
+
+                .footer-subscribe {
+                    max-width: 100%;
+                    width: 100%;
+                }
+
+                .footer-links {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @@media (max-width: 480px) {
+                .footer-links {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-bottom {
+                    flex-direction: column;
+                    gap: 15px;
+                }
+            }
     </style>
 </head>
 <body>
@@ -359,7 +514,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
             <div class="logo-container">
                 <div class="logo-icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </div>
                 <span class="logo-text">Tech<span>X</span>press</span>
@@ -442,14 +597,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                     <div class="logo-container">
                         <div class="logo-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </div>
                         <span class="logo-text">Tech<span>X</span>press</span>
                     </div>
                     <p>Your ultimate destination for next-gen tech, laptops, and smart gadgets.</p>
                 </div>
-                
+
                 <div class="footer-subscribe">
                     <div class="input-wrapper">
                         <input type="email" placeholder="enter your email">
@@ -513,57 +668,57 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     </footer>
 
     <script>
-document.addEventListener('DOMContentLoaded', () => {
-    
-    const contactForm = document.getElementById('contactForm');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault(); 
-            
-            const submitBtn = contactForm.querySelector('.btn-send-message');
-            const originalText = submitBtn.innerHTML;
-            
-            submitBtn.innerHTML = 'Sending...';
-            submitBtn.style.opacity = '0.7';
-            submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                submitBtn.innerHTML = 'Message Sent Successfully!';
-                submitBtn.style.backgroundColor = '#10b981'; 
-                submitBtn.style.opacity = '1';
-                
-                contactForm.reset();
-                
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.backgroundColor = '';
-                    submitBtn.disabled = false;
-                }, 2500);
-            }, 1500);
-        });
-    }
+        document.addEventListener('DOMContentLoaded', () => {
 
-    const subscribeBtn = document.querySelector('.btn-subscribe');
-    const emailInput = document.querySelector('.input-wrapper input');
-    
-    if (subscribeBtn && emailInput) {
-        subscribeBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (emailInput.value.trim() !== '') {
-                const originalText = subscribeBtn.textContent;
-                subscribeBtn.textContent = 'Subscribed!';
-                subscribeBtn.style.backgroundColor = '#10b981';
-                emailInput.value = '';
-                
-                setTimeout(() => {
-                    subscribeBtn.textContent = originalText;
-                    subscribeBtn.style.backgroundColor = '';
-                }, 2000);
+            const contactForm = document.getElementById('contactForm');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = contactForm.querySelector('.btn-send-message');
+                    const originalText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = 'Sending...';
+                    submitBtn.style.opacity = '0.7';
+                    submitBtn.disabled = true;
+
+                    setTimeout(() => {
+                        submitBtn.innerHTML = 'Message Sent Successfully!';
+                        submitBtn.style.backgroundColor = '#10b981';
+                        submitBtn.style.opacity = '1';
+
+                        contactForm.reset();
+
+                        setTimeout(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.style.backgroundColor = '';
+                            submitBtn.disabled = false;
+                        }, 2500);
+                    }, 1500);
+                });
+            }
+
+            const subscribeBtn = document.querySelector('.btn-subscribe');
+            const emailInput = document.querySelector('.input-wrapper input');
+
+            if (subscribeBtn && emailInput) {
+                subscribeBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (emailInput.value.trim() !== '') {
+                        const originalText = subscribeBtn.textContent;
+                        subscribeBtn.textContent = 'Subscribed!';
+                        subscribeBtn.style.backgroundColor = '#10b981';
+                        emailInput.value = '';
+
+                        setTimeout(() => {
+                            subscribeBtn.textContent = originalText;
+                            subscribeBtn.style.backgroundColor = '';
+                        }, 2000);
+                    }
+                });
             }
         });
-    }
-});
     </script>
 </body>
 </html>

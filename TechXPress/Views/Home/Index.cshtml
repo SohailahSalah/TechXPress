@@ -1,10 +1,15 @@
 ﻿@model List<TechXPress.Models.Product.ProductDTO>
+@using System.Security.Claims
 @{
     Layout = null;
-
-    var userId = Context.Session.GetInt32("UserID");
-    var userName = Context.Session.GetString("UserName");
-    var userEmail = Context.Session.GetString("UserEmail");
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var userName = User.Identity?.Name
+                   ?? User.FindFirstValue(ClaimTypes.Name)
+                   ?? User.FindFirstValue("name")
+                   ?? "User";
+    var userEmail = User.FindFirstValue(ClaimTypes.Email)
+                    ?? User.FindFirstValue("email")
+                    ?? "";
 
     var initials = "TX";
     if (!string.IsNullOrWhiteSpace(userName))
@@ -12,7 +17,7 @@
         var parts = userName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         initials = parts.Length >= 2
             ? $"{parts[0][0]}{parts[1][0]}".ToUpper()
-            : parts[0][0].ToString().ToUpper();
+            : (userName.Length >= 2 ? userName.Substring(0, 2).ToUpper() : userName.ToUpper());
     }
 }
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
@@ -35,7 +40,7 @@
                     <span class="brand-mark" aria-hidden="true">X</span>
                     <span class="brand-name">Tech<span>X</span>press</span>
                 </a>
-
+                
                 <form class="search-form" role="search">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"></circle><path d="m16 16 5 5"></path></svg>
                     <input id="product-search" type="search" placeholder="Search for products, brand and more..." aria-label="Search products">
@@ -47,7 +52,7 @@
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20a6.5 6.5 0 0 1 13 0"></path></svg>
                         </button>
                         <div class="profile-dropdown" id="profile-dropdown" hidden>
-                            @if (userId != null && !string.IsNullOrEmpty(userName))
+                            @if (isAuthenticated)
                             {
                                 <div class="dropdown-user">
                                     <span class="avatar">@initials</span>
