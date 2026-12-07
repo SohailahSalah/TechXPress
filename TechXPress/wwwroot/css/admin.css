@@ -68,6 +68,8 @@ button { color: inherit; }
 .admin-data-table tbody tr:last-child td { border-bottom: 0; }
 .order-data-table { min-width: 1080px; }
 .order-id { color: #f7f9ff !important; font-size: 14px !important; font-weight: 800; }
+.order-status.processing {color: #a78bfa;}
+.order-status.cancelled {color: #ff514f;}
 .customer-cell { display: flex; align-items: center; gap: 12px; }
 .customer-avatar { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; color: var(--admin-cyan); background: rgba(0, 217, 245, .08); border: 1px solid rgba(0, 217, 245, .45); border-radius: 50%; font-weight: 700; }
 .customer-cell strong, .customer-cell small { display: block; }
