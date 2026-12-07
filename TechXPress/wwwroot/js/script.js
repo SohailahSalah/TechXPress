@@ -57,12 +57,7 @@ categoryButtons.forEach((button) => {
     });
 });
 
-document.querySelectorAll(".favorite-button").forEach((button) => {
-    button.addEventListener("click", () => {
-        const isFavorite = button.getAttribute("aria-pressed") === "true";
-        button.setAttribute("aria-pressed", String(!isFavorite));
-    });
-});
+
 
 // 2. ربط زرار Add بالـ API الحقيقي عبر CartController
 document.querySelectorAll(".add-button").forEach((button) => {
