@@ -749,14 +749,7 @@
                 const contactBtn = document.querySelector('.btn-contact');
                 if (contactBtn) {
                     contactBtn.addEventListener('click', () => {
-                        const originalText = contactBtn.innerHTML;
-                        contactBtn.innerHTML = 'Opening Chat...';
-                        contactBtn.style.opacity = '0.7';
-                        setTimeout(() => {
-                            contactBtn.innerHTML = originalText;
-                            contactBtn.style.opacity = '1';
-                            alert('TechXpress Support: Our team will contact you shortly regarding Order #TX-@Model.OrderID.');
-                        }, 800);
+                        window.location.href = '@Url.Action("Contact", "Home")';
                     });
                 }
             });
