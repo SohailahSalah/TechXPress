@@ -119,7 +119,7 @@
                             <div class="form-row">
                                 <div class="input-group half">
                                     <label>Expiry Date <span class="req">*</span></label>
-                                    <input type="text" id="expiryDate" placeholder="MM / YY" maxlength="5">
+                                    <input type="text" id="expiryDate" placeholder="MM / YY" maxlength="6">
                                 </div>
                                 <div class="input-group half">
                                     <label>CVV <span class="req">*</span></label>
@@ -391,17 +391,18 @@
                 }
 
                 const expiryInput = document.getElementById('expiryDate');
-                if (expiryInput) {
-                    expiryInput.addEventListener('input', function (e) {
-                        let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-
-                        if (value.length > 2) {
-                            value = value.substring(0, 2) + ' / ' + value.substring(2, 4);
-                        }
-
-                        e.target.value = value;
-                    });
-                }
+                            if (expiryInput) {
+                expiryInput.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/g, '');
+                    if (value.length > 4) {
+                        value = value.substring(0, 4);
+                    }
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
 
                 const placeOrderBtn = document.getElementById('placeOrderBtn');
                 const paymentFeedback = document.getElementById('paymentFeedback');

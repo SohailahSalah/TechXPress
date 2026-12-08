@@ -17,7 +17,7 @@ namespace TechXPress_Api.DTOs.Account
         [StringLength(250, ErrorMessage = "Address cannot exceed 250 characters.")]
         public string? Address { get; set; }
 
-        [Phone(ErrorMessage = "Invalid phone number.")]
+        [RegularExpression(@"^01\d{9}$", ErrorMessage = "Phone number must be a valid 11-digit Egyptian number.")]
         public string? PhoneNumber { get; set; }
 
         public bool IsAdmin { get; set; }

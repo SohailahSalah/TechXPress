@@ -83,5 +83,51 @@ namespace TechXPress_Api.Controllers
 
             return NoContent();
         }
+        public class ProcessVisaRequest
+        {
+            public int OrderID { get; set; }
+            public string CardHolderName { get; set; } = string.Empty;
+            public string CardNumber { get; set; } = string.Empty;
+            public string ExpiryDate { get; set; } = string.Empty;
+            public string Cvv { get; set; } = string.Empty;
+            public decimal Amount { get; set; }
+        }
+
+        [HttpPost("process-visa")]
+        public async Task<IActionResult> ProcessVisa([FromBody] ProcessVisaRequest request)
+        {
+            if (request == null)
+                return BadRequest(new { success = false, message = "Invalid payment request." });
+
+            var order = await _orderRepo.GetByIdAsync(request.OrderID);
+            if (order == null)
+                return NotFound(new { success = false, message = "Order not found." });
+
+            var cleanCard = new string((request.CardNumber ?? "").Where(char.IsDigit).ToArray());
+            var last4 = cleanCard.Length >= 4 ? cleanCard[^4..] : cleanCard;
+            var maskedCard = $"**** **** **** {last4}";
+
+            var finalAmount = request.Amount > 0 ? request.Amount : 1m;
+
+            var createDto = new CreatePaymentDTO
+            {
+                OrderID = request.OrderID,
+                StripeChargeID = $"VISA-{Guid.NewGuid().ToString("N")[..8].ToUpper()}",
+                Amount = finalAmount
+            };
+
+            var paymentModel = createDto.ToPaymentFromCreateDto();
+            paymentModel.PaymentStatus = PaymentStatus.Paid;
+
+            await _paymentRepo.CreateAsync(paymentModel);
+
+            return Ok(new
+            {
+                success = true,
+                message = "Payment processed successfully",
+                transactionId = $"TXN-{paymentModel.PaymentID}",
+                maskedCard = maskedCard
+            });
+        }
     }
 }
