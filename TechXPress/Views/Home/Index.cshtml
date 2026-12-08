@@ -191,12 +191,13 @@
                             var categorySlug = (item.CategoryName ?? "all").ToLower();
                             <article class="product-card" data-category="@categorySlug" data-name="@item.Name">
                                 <div class="product-image-wrap">
-                                    <img src="@(string.IsNullOrEmpty(item.Image) ? "/assets/images/products/unsplash_wBPN8aYudjI@2x.png" : item.Image)" alt="@item.Name">
-                                    
+                                    <a asp-controller="Home" asp-action="ProductDetails" asp-route-id="@item.ProductID">
+                                        <img src="@(string.IsNullOrEmpty(item.Image) ? "/assets/images/products/unsplash_wBPN8aYudjI@2x.png" : item.Image)" alt="@item.Name">
+                                    </a>
                                 </div>
                                 <div class="product-info">
                                     <span class="product-category">@(item.CategoryName?.ToUpper() ?? "TECH")</span>
-                                    <h3>@item.Name</h3>
+                                    <h3><a asp-controller="Home" asp-action="ProductDetails" asp-route-id="@item.ProductID">@item.Name</a></h3>
                                     <div class="rating"><span aria-label="5 out of 5 stars">★★★★★</span><small>4.9 (142)</small></div>
                                     <div class="product-buy">
                                         <p><strong>EGP @item.Price.ToString("N0")</strong></p>

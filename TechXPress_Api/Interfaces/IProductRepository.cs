@@ -1,4 +1,5 @@
-﻿using TechXPress_Api.DTOs.Product;
+﻿using TechXpress_Api.DTOs.Product;
+using TechXPress_Api.DTOs.Product;
 using TechXPress_Api.Models;
 
 namespace TechXPress_Api.Interfaces

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Json;
 using TechXPress.Models.Account;
@@ -61,7 +62,7 @@ namespace TechXPress.Controllers
 
             // لو أدمن يروح لصفحة الأدمن، ولو يوزر عادي يروح للهوم
             if (principal.IsInRole("Admin"))
-                return RedirectToAction("Index", "AdminOrders");
+                return RedirectToAction("Orders", "AdminOrders");
 
             return RedirectToAction("Index", "Home");
         }
@@ -160,6 +161,61 @@ namespace TechXPress.Controllers
             HttpContext.Session.SetString("JwtToken", token);
 
             return principal;
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        public IActionResult ExternalLogin(string provider = "Google", string? returnUrl = null)
+        {
+            var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
+            var properties = new AuthenticationProperties { RedirectUri = redirectUrl };
+            return Challenge(properties, provider);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> ExternalLoginCallback(string? returnUrl = null)
+        {
+            var authenticateResult = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            var email = authenticateResult.Principal?.FindFirstValue(ClaimTypes.Email);
+            var name = authenticateResult.Principal?.FindFirstValue(ClaimTypes.Name) ?? email ?? "Google User";
+
+            if (string.IsNullOrEmpty(email))
+            {
+                ModelState.AddModelError("", "Could not retrieve email from Google.");
+                return RedirectToAction(nameof(Login));
+            }
+
+            var response = await _httpClient.PostAsJsonAsync("api/account/google-login", new
+            {
+                Email = email,
+                FullName = name
+            });
+
+            if (!response.IsSuccessStatusCode)
+            {
+                ModelState.AddModelError("", "Google login failed.");
+                return RedirectToAction(nameof(Login));
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            using var doc = JsonDocument.Parse(json);
+            var token = doc.RootElement.GetProperty("token").GetString();
+
+            if (string.IsNullOrEmpty(token))
+            {
+                ModelState.AddModelError("", "Authentication token missing.");
+                return RedirectToAction(nameof(Login));
+            }
+
+            var principal = await SignInWithJwtAsync(token);
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return Redirect(returnUrl);
+
+            if (principal.IsInRole("Admin"))
+                return RedirectToAction("Index", "AdminOrders");
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }

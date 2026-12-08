@@ -1,7 +1,9 @@
 const productGrid = document.querySelector("#product-grid");
 const products = productGrid ? [...productGrid.querySelectorAll(".product-card")] : [];
 const searchInput = document.querySelector("#product-search");
-const categoryButtons = [...document.querySelectorAll("[data-category]")];
+const categoryButtons = [
+    ...document.querySelectorAll(".category-nav [data-category], .category-sidebar .category-item")
+];
 const emptyState = document.querySelector(".empty-state");
 const cartCount = document.querySelector(".cart-count");
 const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
@@ -46,14 +48,22 @@ if (searchInput) {
 categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
         selectedCategory = button.dataset.category;
+
         document.querySelectorAll(".category-item").forEach((item) => {
             item.classList.toggle("active", item.dataset.category === selectedCategory);
         });
+
         filterProducts();
+
         if (button.closest(".nav-links") && navLinks && mobileMenuToggle) {
             navLinks.classList.remove("is-open");
             mobileMenuToggle.setAttribute("aria-expanded", "false");
         }
+
+        document.querySelector("#products")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     });
 });
 

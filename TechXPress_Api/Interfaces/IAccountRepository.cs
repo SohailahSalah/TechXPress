@@ -7,6 +7,7 @@ namespace TechXPress_Api.Interfaces
     {
         Task<(bool Success, string? Error, User? User, string? Token)> RegisterUserAsync(RegisterDTO registerDto);
         Task<(bool Success, string? Error, User? User, string? Token)> LoginUserAsync(LoginDTO loginDto);
+        Task<(bool Success, string? Error, User? User, string? Token)> GoogleLoginAsync(string email, string? fullName);
         Task<User?> UpdateUserAsync(int userId, UserDTO userDto);
         Task<User?> GetUserByIdAsync(int userId);
         Task<List<User>> GetAllUsersAsync();

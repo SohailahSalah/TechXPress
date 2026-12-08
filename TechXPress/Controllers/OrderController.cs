@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Net.NetworkInformation;
+using System.Security.Claims;
 using TechXPress.Models.Account;
 using TechXPress.Models.Cart;
 using TechXPress.Models.Order;
-using System.Security.Claims;
+using TechXPress.Models.Payment;
 
 namespace TechXPress.Controllers
 {
@@ -108,10 +109,29 @@ namespace TechXPress.Controllers
             var createdOrder = await response.Content.ReadFromJsonAsync<OrderDTO>();
             if (createdOrder != null)
             {
-                return RedirectToAction("Track", new { id = createdOrder.OrderID });
+                return RedirectToAction("Payment", new { orderId = createdOrder.OrderID });
             }
 
             return RedirectToAction("Profile", "Account");
+        }
+        [HttpGet]
+        public async Task<IActionResult> Payment(int? orderId)
+        {
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            AttachJwtToken();
+
+            var paymentModel = new PaymentDTO
+            {
+                OrderID = (orderId.HasValue && orderId.Value > 0) ? orderId.Value : 0,
+                Amount = 0
+            };
+
+            return View("~/Views/Payment.cshtml", paymentModel);
         }
     }
 }
