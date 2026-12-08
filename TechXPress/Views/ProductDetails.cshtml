@@ -10,6 +10,1758 @@
     <title>TechXpress - Product Details</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+            :root {
+                --bg-main: #060b19;
+                --bg-card: #111827;
+                --bg-header: #0f172a;
+                --bg-input: #1e293b;
+                --primary-cyan: #06b6d4;
+                --primary-orange: #ff5722;
+                --text-white: #ffffff;
+                --text-gray: #94a3b8;
+                --text-dark: #64748b;
+                --border-color: #1e293b;
+                --star-color: #fbbf24;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Inter', sans-serif;
+            }
+
+            body {
+                background-color: var(--bg-main);
+                color: var(--text-white);
+                overflow-x: hidden;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            ul {
+                list-style: none;
+            }
+
+            button {
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-family: inherit;
+            }
+
+            .container {
+                max-width: 1300px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .flex-between {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            /* ================= Header ================= */
+            .header {
+                background-color: var(--bg-header);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .header-top {
+                padding: 15px 0;
+            }
+
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .logo-icon {
+                background: linear-gradient(135deg, var(--primary-cyan), #3b82f6);
+                width: 35px;
+                height: 35px;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+            }
+
+            .logo-text {
+                font-size: 22px;
+                font-weight: 800;
+            }
+
+                .logo-text span {
+                    color: var(--primary-cyan);
+                }
+
+            .search-bar {
+                flex: 1;
+                max-width: 600px;
+                margin: 0 40px;
+                background-color: var(--bg-input);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                padding: 0 15px;
+                height: 40px;
+            }
+
+                .search-bar input {
+                    background: none;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    width: 100%;
+                    padding-left: 10px;
+                    font-size: 14px;
+                }
+
+            .header-actions {
+                display: flex;
+                gap: 15px;
+            }
+
+            .icon-btn {
+                color: var(--text-gray);
+                transition: color 0.3s;
+            }
+
+                .icon-btn:hover {
+                    color: var(--text-white);
+                }
+
+            .header-nav {
+                border-top: 1px solid var(--border-color);
+            }
+
+                .header-nav .container {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    height: 50px;
+                }
+
+            .nav-links {
+                display: flex;
+                gap: 25px;
+            }
+
+                .nav-links a {
+                    color: var(--text-gray);
+                    font-size: 14px;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: color 0.3s;
+                }
+
+                    .nav-links a:hover, .nav-links a.active {
+                        color: var(--text-white);
+                    }
+
+            .sale-text {
+                color: var(--primary-cyan);
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            .breadcrumbs {
+                padding: 20px 20px;
+                font-size: 13px;
+                color: var(--text-gray);
+            }
+
+                .breadcrumbs a {
+                    color: var(--text-gray);
+                    transition: color 0.3s;
+                }
+
+                    .breadcrumbs a:hover {
+                        color: var(--text-white);
+                    }
+
+                .breadcrumbs span {
+                    margin: 0 8px;
+                }
+
+                .breadcrumbs .current {
+                    color: var(--text-white);
+                }
+
+
+            .product-main {
+                display: flex;
+                gap: 50px;
+                margin-bottom: 60px;
+            }
+
+
+            .product-gallery {
+                width: 50%;
+            }
+
+            .main-image {
+                width: 100%;
+                height: 500px;
+                border-radius: 12px;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+                .main-image img {
+                    max-width: 80%;
+                    max-height: 80%;
+                    object-fit: contain;
+                    mix-blend-mode: multiply;
+                    transition: transform 0.3s;
+                }
+
+                .main-image:hover img {
+                    transform: scale(1.05);
+                }
+
+            .zoom-btn {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background: rgba(255,255,255,0.2);
+                border-radius: 50%;
+                width: 36px;
+                height: 36px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: #333;
+                backdrop-filter: blur(5px);
+            }
+
+            .image-counter {
+                position: absolute;
+                bottom: 20px;
+                right: 20px;
+                background: rgba(0,0,0,0.6);
+                color: white;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 12px;
+            }
+
+            .thumbnail-list {
+                display: flex;
+                gap: 15px;
+                margin-top: 15px;
+            }
+
+            .thumb {
+                width: calc(25% - 11px);
+                height: 100px;
+                border-radius: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                border: 2px solid transparent;
+                transition: border-color 0.3s;
+            }
+
+                .thumb img {
+                    max-width: 70%;
+                    max-height: 70%;
+                    object-fit: contain;
+                    mix-blend-mode: multiply;
+                }
+
+                .thumb.active {
+                    border-color: var(--primary-cyan);
+                }
+
+
+            .bg-light-brown {
+                background-color: #d7c4a8;
+            }
+
+            .bg-light-gray {
+                background-color: #e2e8f0;
+            }
+
+            .bg-gray {
+                background-color: #cbd5e1;
+            }
+
+            .bg-dark {
+                background-color: #1e293b;
+            }
+
+            .bg-white {
+                background-color: #f8fafc;
+            }
+
+            .bg-orange-brown {
+                background-color: #d4a373;
+            }
+
+
+            .product-details {
+                width: 50%;
+                padding-top: 10px;
+            }
+
+            .tags-row {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .tag-green {
+                background-color: rgba(16, 185, 129, 0.1);
+                color: #10b981;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .tag-green .dot {
+                    width: 6px;
+                    height: 6px;
+                    background-color: #10b981;
+                    border-radius: 50%;
+                }
+
+            .tag-gray {
+                background-color: var(--bg-input);
+                color: var(--text-gray);
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .product-title {
+                font-size: 32px;
+                font-weight: 700;
+                line-height: 1.2;
+                margin-bottom: 15px;
+            }
+
+            .product-desc {
+                color: var(--text-gray);
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .rating-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 25px;
+                font-size: 13px;
+            }
+
+                .rating-row .stars {
+                    color: var(--star-color);
+                    letter-spacing: 2px;
+                }
+
+                .rating-row .score {
+                    font-weight: 700;
+                }
+
+                .rating-row .reviews, .rating-row .sold {
+                    color: var(--text-gray);
+                }
+
+            .price-box {
+                background-color: var(--bg-card);
+                padding: 20px;
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+                margin-bottom: 25px;
+            }
+
+            .price-label {
+                display: block;
+                color: var(--text-gray);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 8px;
+            }
+
+            .price-values {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 10px;
+            }
+
+            .current-price {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--primary-cyan);
+            }
+
+            .old-price {
+                color: var(--text-dark);
+                text-decoration: line-through;
+                font-size: 16px;
+            }
+
+            .save-badge {
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .installment {
+                color: var(--text-gray);
+                font-size: 12px;
+            }
+
+            .action-row {
+                display: flex;
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .quantity-selector {
+                display: flex;
+                align-items: center;
+                background-color: var(--bg-input);
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+            }
+
+            .qty-btn {
+                width: 45px;
+                height: 50px;
+                color: var(--text-white);
+                font-size: 20px;
+            }
+
+            .quantity-selector input {
+                width: 40px;
+                text-align: center;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .btn-add-to-cart {
+                flex: 1;
+                background-color: var(--primary-orange);
+                color: white;
+                border-radius: 8px;
+                font-weight: 700;
+                font-size: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                transition: background 0.3s;
+            }
+
+                .btn-add-to-cart:hover {
+                    background-color: #e64a19;
+                }
+
+            .btn-wishlist {
+                width: 50px;
+                height: 50px;
+                border-radius: 8px;
+                border: 1px solid var(--border-color);
+                color: var(--text-gray);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                transition: all 0.3s;
+            }
+
+                .btn-wishlist:hover {
+                    color: var(--primary-cyan);
+                    border-color: var(--primary-cyan);
+                }
+
+            .perks-row {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                padding-top: 20px;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .perk {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .perk div {
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .perk strong {
+                    font-size: 12px;
+                }
+
+                .perk span {
+                    color: var(--text-gray);
+                    font-size: 10px;
+                }
+
+            /* ================= Tabs Section ================= */
+            .tabs-section {
+                margin-bottom: 60px;
+            }
+
+            .tabs-header {
+                display: flex;
+                gap: 30px;
+                border-bottom: 1px solid var(--border-color);
+                margin-bottom: 0;
+            }
+
+            .tab-btn {
+                padding: 15px 0;
+                color: var(--text-gray);
+                font-size: 14px;
+                font-weight: 600;
+                position: relative;
+                transition: color 0.3s;
+            }
+
+                .tab-btn:hover {
+                    color: var(--text-white);
+                }
+
+                .tab-btn.active {
+                    color: var(--primary-cyan);
+                }
+
+                    .tab-btn.active::after {
+                        content: '';
+                        position: absolute;
+                        bottom: -1px;
+                        left: 0;
+                        width: 100%;
+                        height: 2px;
+                        background-color: var(--primary-cyan);
+                    }
+
+            .tab-content {
+                padding: 40px;
+                border-radius: 0 0 12px 12px;
+            }
+
+            .bg-dark-panel {
+                background-color: #0b1324;
+                border: 1px solid var(--border-color);
+                border-top: none;
+            }
+
+            .tab-content {
+                display: flex;
+                justify-content: space-between;
+                gap: 40px;
+            }
+
+            .overview-text {
+                flex: 1;
+            }
+
+            .small-title {
+                color: var(--primary-cyan);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .overview-text h2 {
+                font-size: 26px;
+                margin-bottom: 15px;
+                line-height: 1.3;
+            }
+
+            .overview-text p {
+                color: var(--text-gray);
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 25px;
+            }
+
+            .features-list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+                .features-list li {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-size: 13px;
+                    color: var(--text-gray);
+                }
+
+                    .features-list li svg {
+                        flex-shrink: 0;
+                    }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 15px;
+                width: 300px;
+            }
+
+            .stat-box {
+                background-color: var(--bg-card);
+                border: 1px solid var(--border-color);
+                padding: 20px;
+                border-radius: 8px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 10px;
+            }
+
+                .stat-box strong {
+                    font-size: 18px;
+                }
+
+                .stat-box span {
+                    color: var(--text-gray);
+                    font-size: 12px;
+                }
+
+            /* ================= Carousels ================= */
+            .carousel-section {
+                margin-bottom: 60px;
+            }
+
+            .section-title {
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .section-subtitle {
+                color: var(--text-gray);
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+
+            .products-carousel {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            /* Product Card (Reused) */
+            .product-card {
+                background-color: var(--bg-card);
+                border-radius: 12px;
+                overflow: hidden;
+                border: 1px solid transparent;
+                transition: border-color 0.3s, transform 0.3s;
+            }
+
+                .product-card:hover {
+                    border-color: var(--border-color);
+                    transform: translateY(-5px);
+                }
+
+            .product-image {
+                height: 200px;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+                .product-image img {
+                    max-width: 80%;
+                    max-height: 80%;
+                    object-fit: contain;
+                    mix-blend-mode: multiply;
+                }
+
+            .badge-tag {
+                position: absolute;
+                top: 15px;
+                left: 15px;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 10px;
+                font-weight: 700;
+                color: white;
+                text-transform: uppercase;
+            }
+
+                .badge-tag.cyan {
+                    background-color: var(--primary-cyan);
+                }
+
+            .heart-btn {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                background-color: rgba(255, 255, 255, 0.2);
+                color: #333;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                backdrop-filter: blur(5px);
+            }
+
+            .product-info {
+                padding: 15px;
+            }
+
+            .category {
+                color: var(--text-gray);
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .product-info h3 {
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 8px;
+                line-height: 1.4;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .stars {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                margin-bottom: 12px;
+            }
+
+            .star-filled {
+                color: var(--star-color);
+                font-size: 12px;
+            }
+
+            .rating-text {
+                color: var(--text-gray);
+                font-size: 11px;
+            }
+
+            .price-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .price {
+                display: flex;
+                flex-direction: column;
+            }
+
+                .price .current {
+                    color: var(--primary-cyan);
+                    font-weight: 700;
+                    font-size: 14px;
+                }
+
+                .price .old {
+                    color: var(--text-dark);
+                    font-size: 10px;
+                    text-decoration: line-through;
+                }
+
+            .btn-add-cart {
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 6px 10px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                transition: background 0.3s;
+            }
+
+                .btn-add-cart:hover {
+                    background-color: #e64a19;
+                }
+
+
+            .footer {
+                background-color: var(--bg-main);
+                border-top: 1px solid var(--border-color);
+                padding: 60px 0 20px;
+            }
+
+            .footer-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 40px;
+                padding-bottom: 30px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .footer-brand {
+                max-width: 300px;
+            }
+
+                .footer-brand p {
+                    color: var(--text-gray);
+                    font-size: 13px;
+                    margin-top: 15px;
+                    line-height: 1.6;
+                }
+
+            .footer-subscribe {
+                flex: 1;
+                max-width: 400px;
+            }
+
+            .input-wrapper {
+                display: flex;
+                background-color: var(--bg-input);
+                border-radius: 8px;
+                padding: 5px;
+            }
+
+                .input-wrapper input {
+                    flex: 1;
+                    background: none;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    padding: 10px 15px;
+                    font-size: 14px;
+                }
+
+            .btn-subscribe {
+                background-color: var(--primary-orange);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 6px;
+                font-weight: 600;
+                transition: background 0.3s;
+            }
+
+                .btn-subscribe:hover {
+                    background-color: #e64a19;
+                }
+
+            .footer-socials {
+                display: flex;
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+
+                .footer-socials a {
+                    width: 35px;
+                    height: 35px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: var(--text-gray);
+                    transition: all 0.3s;
+                }
+
+                    .footer-socials a:hover {
+                        color: var(--primary-cyan);
+                        border-color: var(--primary-cyan);
+                    }
+
+            .footer-links {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            .link-column h4 {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .link-column ul {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .link-column a {
+                color: var(--text-gray);
+                font-size: 13px;
+                transition: color 0.3s;
+            }
+
+                .link-column a:hover {
+                    color: var(--text-white);
+                }
+
+            .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 20px;
+                border-top: 1px solid var(--border-color);
+                color: var(--text-dark);
+                font-size: 12px;
+            }
+
+            .security-badge {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-gray);
+            }
+
+            .payment-methods {
+                display: flex;
+                gap: 10px;
+            }
+
+            .pay-icon {
+                background-color: white;
+                color: #0f172a;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-weight: 700;
+                font-size: 10px;
+            }
+
+            @@media (max-width: 1024px) {
+                .product-main {
+                    flex-direction: column;
+                }
+
+                .product-gallery, .product-details {
+                    width: 100%;
+                }
+
+                .products-carousel {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .tab-content {
+                    flex-direction: column;
+                }
+
+                .stats-grid {
+                    width: 100%;
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+
+            @@media (max-width: 768px) {
+                .header-top .flex-between {
+                    flex-wrap: wrap;
+                    gap: 15px;
+                }
+
+                .search-bar {
+                    order: 3;
+                    margin: 0;
+                    max-width: 100%;
+                    width: 100%;
+                }
+
+                .perks-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-top {
+                    flex-direction: column;
+                    gap: 20px;
+                    align-items: flex-start;
+                }
+
+                .footer-subscribe {
+                    max-width: 100%;
+                    width: 100%;
+                }
+
+                .footer-links {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @@media (max-width: 480px) {
+                .products-carousel {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-links {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-bottom {
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+                .action-row {
+                    flex-wrap: wrap;
+                }
+
+                .btn-add-to-cart {
+                    width: 100%;
+                    order: 3;
+                    margin-top: 10px;
+                }
+            }
+
+            /* photos have their own background; multiply on a dark box makes them almost black */
+            .thumb.bg-dark img,
+            .main-image.bg-dark img {
+                mix-blend-mode: normal;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container flex-between">
+                <a href="/Home/Index" class="logo-container">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24"
+                             fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18M6 6L18 18"
+                                  stroke="white" stroke-width="3"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <span class="logo-text">Tech<span>X</span>press</span>
+                </a>
+
+                <form class="search-bar" action="/Home/Index" method="get">
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                         fill="none" stroke="#64748b" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+
+                    <input type="search"
+                           name="search"
+                           placeholder="Search for products, brand and more...">
+                </form>
+
+                <div class="header-actions">
+                    <a href="/Account/Profile" class="icon-btn" aria-label="Profile">
+                        <svg width="20" height="20" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <a href="/Home/Contact" class="icon-btn" aria-label="Help">
+                        <svg width="20" height="20" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </a>
+                    <a href="/Cart/Index" class="icon-btn cart-btn" aria-label="Shopping Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li>
+                        <a href="/Home/Index?category=all#products" class="active">
+                            <svg width="16" height="16" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                            All Categories
+                        </a>
+                    </li>
+
+                    <li><a href="/Home/Index?category=laptops#products">Laptops</a></li>
+                    <li><a href="/Home/Index?category=mobile#products">Mobiles</a></li>
+                    <li><a href="/Home/Index?category=cameras#products">Camera</a></li>
+                    <li><a href="/Home/Index?category=accessories#products">Audio</a></li>
+                    <li><a href="/Home/Index?category=accessories#products">Smart Home</a></li>
+                    <li><a href="/Home/Index?category=laptops#products">Gaming</a></li>
+                </ul>
+                <span class="sale-text">Spring sale: up to 40% off</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="container breadcrumbs">
+        <a href="#">Home</a> <span>/</span> <a href="#">@Model.CategoryName</a> <span>/</span> <a href="#">HP</a> <span>/</span> <span class="current">@Model.Name</span>
+    </div>
+
+    <!-- Product Main Section -->
+    <main class="container product-main">
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+            <div class="main-image bg-light-brown">
+
+                <img src="@(string.IsNullOrEmpty(Model.Image) ? Url.Content("~/images/laptop-1.jpg") : Model.Image)" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop'" alt="@Model.Name" id="mainProductImage">
+                <span class="image-counter">1/4</span>
+            </div>
+            <div class="thumbnail-list">
+                <div class="thumb active bg-light-brown"><img src="~/images/laptop-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop'" alt="Thumb 1"></div>
+                <div class="thumb bg-light-gray"><img src="~/images/laptop-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop'" alt="Thumb 2"></div>
+                <div class="thumb bg-gray"><img src="~/images/laptop-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=200&auto=format&fit=crop'" alt="Thumb 3"></div>
+                <div class="thumb bg-dark"><img src="~/images/laptop-4.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=200&auto=format&fit=crop'" alt="Thumb 4"></div>
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-details">
+            <div class="tags-row">
+                <span class="tag-green"><span class="dot"></span> IN STOCK</span>
+                <span class="tag-gray">@Model.CategoryName</span>
+            </div>
+
+            <h1 class="product-title">@Model.Name</h1>
+            <p class="product-desc">@Model.Description</p>
+
+            <div class="rating-row">
+                <span class="stars">★★★★★</span>
+                <span class="score">4.9</span>
+                <span class="reviews">| 124 reviews</span>
+                <span class="sold">| 450+ Sold</span>
+            </div>
+
+            <div class="price-box">
+                <span class="price-label">TECHXPRESS PRICE</span>
+                <div class="price-values">
+                    <span class="current-price">
+                        EGP <span id="totalPrice"
+                              data-unit-price="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                        @Model.Price.ToString("N0")
+                    </span>
+                </span>
+                <span class="old-price">EGP 22,500</span>
+                <span class="save-badge">Save 12%</span>
+            </div>
+            <span class="installment">
+                Installment: EGP
+                <span id="monthlyInstallment">@((Model.Price / 12m).ToString("N0"))</span>
+                / month for 12 months
+            </span>
+        </div>
+
+        <div class="action-row">
+            <div class="quantity-selector">
+                <button class="qty-btn minus">-</button>
+                <input type="text" id="qtyInput" value="1" readonly>
+                <button class="qty-btn plus">+</button>
+            </div>
+            <button class="btn-add-to-cart" id="addToCartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                ADD TO CART
+            </button>
+
+        </div>
+
+        <div class="perks-row">
+            <div class="perk">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <div><strong>Free shipping</strong><span>Delivered in 2-3 days</span></div>
+            </div>
+            <div class="perk">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <div><strong>1 year warranty</strong><span>Official HP warranty</span></div>
+            </div>
+            <div class="perk">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="12" x2="16" y2="14"></line></svg>
+                <div><strong>Easy returns</strong><span>30-day return window</span></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Tabs Section -->
+
+<section class="container tabs-section">
+    <div class="tabs-header">
+        <button class="tab-btn active" data-tab="overview">Overview / Specification</button>
+        <button class="tab-btn" data-tab="technical">Technical Specs</button>
+        <button class="tab-btn" data-tab="reviews">Customer Reviews (124)</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-content bg-dark-panel tab-panel" data-tab-content="overview">
+        <div class="overview-text">
+            <span class="small-title">BUILT FOR PERFORMANCE</span>
+            <h2>Pro power. Anywhere your work takes you</h2>
+            <p>The ZBook Firefly combines workstation performance with true mobility. Certified for demanding professional apps, it features a 15.6" ultra-bright display made it ready for demanding workflows without the usual weight.</p>
+            <ul class="features-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ISV-certified for professional applications</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> HP Sure View and enterprise-grade security</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Lightweight 1.75 kg aluminum chassis</li>
+            </ul>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <strong>4.9 GHz</strong>
+                <span>Turbo frequency</span>
+            </div>
+            <div class="stat-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <strong>1.75 kg</strong>
+                <span>Portable build</span>
+            </div>
+            <div class="stat-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <strong>2 years</strong>
+                <span>Full warranty</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Specs Tab - Demo Data -->
+    <div class="tab-content bg-dark-panel tab-panel" data-tab-content="technical" style="display: none;">
+        <div class="overview-text">
+            <span class="small-title">DEMO DATA — SAMPLE SPECIFICATIONS</span>
+            <h2>Technical Specifications</h2>
+
+            <table style="width: 100%; border-collapse: collapse; color: var(--text-white);">
+                <tbody>
+                    <tr>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-gray);">Processor</td>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color);">Intel Core i7 (Demo)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-gray);">Memory (RAM)</td>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color);">16 GB (Demo)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-gray);">Storage</td>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color);">512 GB SSD (Demo)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-gray);">Display</td>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color);">15.6-inch (as stated in overview)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color); color: var(--text-gray);">Weight</td>
+                        <td style="padding: 14px; border-bottom: 1px solid var(--border-color);">1.75 kg (as stated in overview)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Tab - Demo Data -->
+    <div class="tab-content bg-dark-panel tab-panel" data-tab-content="reviews" style="display: none;">
+        <div class="overview-text">
+            <span class="small-title">DEMO DATA — SAMPLE REVIEWS</span>
+            <h2>Customer Reviews</h2>
+
+            <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+                <strong>Sample Customer 1</strong>
+                <div style="color: #fbbf24; margin: 8px 0;">★★★★★</div>
+                <p style="color: var(--text-gray);">This is a sample review for demonstration purposes only. It is not actual customer feedback.</p>
+            </div>
+
+            <div>
+                <strong>Sample Customer 2</strong>
+                <div style="color: #fbbf24; margin: 8px 0;">★★★★☆</div>
+                <p style="color: var(--text-gray);">This is another sample review used to demonstrate the customer reviews section.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- You Might Also Like -->
+<section class="container carousel-section">
+    <h2 class="section-title">You might also like</h2>
+    <p class="section-subtitle">Handpicked tech that works perfectly with your new setup.</p>
+
+    <div class="products-carousel">
+        <!-- Product Card 1 -->
+        <div class="product-card">
+            <div class="product-image bg-light-gray">
+                <span class="badge-tag cyan">Save 12%</span>
+
+                <img src="~/images/laptop-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=400&auto=format&fit=crop'" alt="Laptop">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 2 -->
+        <div class="product-card">
+            <div class="product-image bg-orange-brown">
+                <span class="badge-tag cyan">Save 15%</span>
+
+                <img src="~/images/earbuds.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=400&auto=format&fit=crop'" alt="Earbuds">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 3 -->
+        <div class="product-card">
+            <div class="product-image bg-dark">
+                <span class="badge-tag cyan">Save 10%</span>
+
+                <img src="~/images/laptop-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=400&auto=format&fit=crop'" alt="Laptop">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 4 -->
+        <div class="product-card">
+            <div class="product-image bg-white">
+                <span class="badge-tag cyan">Save 20%</span>
+
+                <img src="~/images/headphones.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop'" alt="Headphones">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customers Also Viewed -->
+<section class="container carousel-section">
+    <h2 class="section-title">Customers Also Viewed</h2>
+    <div class="products-carousel">
+        <!-- Product Card 1 -->
+        <div class="product-card">
+            <div class="product-image bg-light-gray">
+                <span class="badge-tag cyan">Save 12%</span>
+
+                <img src="~/images/laptop-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=400&auto=format&fit=crop'" alt="Laptop">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 2 -->
+        <div class="product-card">
+            <div class="product-image bg-orange-brown">
+                <span class="badge-tag cyan">Save 15%</span>
+
+                <img src="~/images/earbuds.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=400&auto=format&fit=crop'" alt="Earbuds">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 3 -->
+        <div class="product-card">
+            <div class="product-image bg-dark">
+                <span class="badge-tag cyan">Save 10%</span>
+
+                <img src="~/images/laptop-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=400&auto=format&fit=crop'" alt="Laptop">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+        <!-- Product Card 4 -->
+        <div class="product-card">
+            <div class="product-image bg-white">
+                <span class="badge-tag cyan">Save 20%</span>
+
+                <img src="~/images/headphones.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=400&auto=format&fit=crop'" alt="Headphones">
+            </div>
+            <div class="product-info">
+                <span class="category">LAPTOPS</span>
+                <h3>HP ZBook Firefly 15 G7 Workstation</h3>
+                <div class="stars"><span class="star-filled">★★★★★</span> <span class="rating-text">4.9(142)</span></div>
+                <div class="price-row">
+                    <div class="price"><span class="current">EGP 19,850</span> <span class="old">EGP 22,440</span></div>
+                    <button class="btn-add-cart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg> Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">Tech<span>X</span>press</span>
+                </div>
+                <p>Your ultimate destination for next-gen tech, laptops, and smart gadgets.</p>
+            </div>
+
+            <div class="footer-subscribe">
+                <div class="input-wrapper">
+                    <input type="email" placeholder="enter your email">
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-socials">
+            <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        </div>
+
+        <div class="footer-links">
+            <div class="link-column">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Laptops & Workstations</a></li>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Audio & Headphones</a></li>
+                    <li><a href="#">Smart Watches</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="link-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Track Your Order</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Warranty Policy</a></li>
+                    <li><a href="#">Contact US</a></li>
+                </ul>
+            </div>
+            <div class="link-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About TechXpress</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Security & SSL</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 TechXpress. All rights reserved.</p>
+            <div class="security-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                256 bit SSL Secured
+            </div>
+            <div class="payment-methods">
+                <span class="pay-icon">VISA</span>
+                <span class="pay-icon">Mastercard</span>
+                <span class="pay-icon">PayPal</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. تغيير الصورة الرئيسية عند الضغط على الصور المصغرة
+            const thumbnails = document.querySelectorAll('.thumb');
+            const mainImage = document.getElementById('mainProductImage');
+            const imageCounter = document.querySelector('.image-counter');
+
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function () {
+
+                    thumbnails.forEach(t => t.classList.remove('active'));
+
+                    this.classList.add('active');
+
+
+                    const newImgSrc = this.querySelector('img').src.replace('w=200', 'w=800');
+                    mainImage.src = newImgSrc;
+
+                    const imageIndex = Array.from(thumbnails).indexOf(this) + 1;
+                    imageCounter.textContent = `${imageIndex}/${thumbnails.length}`;
+
+                    const backgroundClass = Array.from(this.classList).find(className =>
+                        className.startsWith('bg-')
+                    );
+
+                    mainImgContainer.className = 'main-image ' + (backgroundClass || '');
+                });
+            });
+
+            // 2. التحكم في الكمية (زيادة ونقصان)
+
+            const qtyInput = document.getElementById('qtyInput');
+            const minusBtn = document.querySelector('.qty-btn.minus');
+            const plusBtn = document.querySelector('.qty-btn.plus');
+
+            const totalPriceElement = document.getElementById('totalPrice');
+            const monthlyInstallmentElement = document.getElementById('monthlyInstallment');
+
+            const unitPrice = Number(totalPriceElement.dataset.unitPrice);
+
+            function updateProductPrice() {
+                const quantity = parseInt(qtyInput.value) || 1;
+
+                const totalPrice = unitPrice * quantity;
+                const monthlyInstallment = totalPrice / 12;
+
+                totalPriceElement.textContent = totalPrice.toLocaleString('en-US', {
+                    maximumFractionDigits: 0
+                });
+
+                monthlyInstallmentElement.textContent = Math.round(monthlyInstallment).toLocaleString('en-US');
+            }
+
+            if (qtyInput && minusBtn && plusBtn) {
+
+                minusBtn.addEventListener('click', () => {
+                    let currentVal = parseInt(qtyInput.value) || 1;
+
+                    if (currentVal > 1) {
+                        qtyInput.value = currentVal - 1;
+                        updateProductPrice();
+                    }
+                });
+
+                plusBtn.addEventListener('click', () => {
+                    let currentVal = parseInt(qtyInput.value) || 1;
+
+                    if (currentVal < 10) {
+                        qtyInput.value = currentVal + 1;
+                        updateProductPrice();
+                    }
+                });
+            }
+
+
+   
+            const addToCartBtn = document.getElementById('addToCartBtn');
+
+            addToCartBtn.addEventListener('click', async function () {
+                const productId = @Model.ProductID;
+                const quantity = parseInt(document.getElementById('qtyInput').value) || 1;
+                const originalText = this.innerHTML;
+
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('/Cart/AddToCart', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            productID: productId,
+                            quantity: quantity
+                        })
+                    });
+
+                    if (response.ok) {
+                        this.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ADDED TO CART`;
+                        this.style.backgroundColor = '#10b981';
+
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.backgroundColor = '';
+                            this.disabled = false;
+                        }, 2000);
+                    } else {
+                        alert('تعذر إضافة المنتج إلى السلة');
+                        this.disabled = false;
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('حدث خطأ أثناء الاتصال بالسيرفر');
+                    this.disabled = false;
+                }
+            });
+
+    
+            const wishlistBtn = document.querySelector('.btn-wishlist');
+            if (wishlistBtn) {
+                wishlistBtn.addEventListener('click', function () {
+                    const svg = this.querySelector('svg');
+                    if (svg.getAttribute('fill') === 'none') {
+                        svg.setAttribute('fill', '#ef4444');
+                        svg.setAttribute('stroke', '#ef4444');
+                    } else {
+                        svg.setAttribute('fill', 'none');
+                        svg.setAttribute('stroke', 'currentColor');
+                    }
+                });
+            }
+
+    
+    
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // Remove active class from all buttons
+                    tabBtns.forEach(b => b.classList.remove('active'));
+
+                    // Activate the clicked button
+                    this.classList.add('active');
+
+                    // Hide all tab contents
+                    tabPanels.forEach(panel => {
+                        panel.style.display = 'none';
+                    });
+
+                    // Show the selected tab content
+                    const selectedTab = this.dataset.tab;
+                    const selectedPanel = document.querySelector(
+                        `[data-tab-content="${selectedTab}"]`
+                    );
+
+                    if (selectedPanel) {
+                        selectedPanel.style.display = 'flex';
+                    }
+                });
+            });
+
+
+    
+            const heartButtons = document.querySelectorAll('.heart-btn');
+            heartButtons.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const svg = this.querySelector('svg');
+                    if (svg.getAttribute('fill') === 'none') {
+                        svg.setAttribute('fill', '#ef4444');
+                        svg.setAttribute('stroke', '#ef4444');
+                    } else {
+                        svg.setAttribute('fill', 'none');
+                        svg.setAttribute('stroke', 'currentColor');
+                    }
+                });
+            });
+
+    
+            const smallAddBtns = document.querySelectorAll('.btn-add-cart');
+            smallAddBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Added`;
+                    this.style.backgroundColor = '#10b981';
+
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.backgroundColor = '';
+                    }, 1500);
+                });
+            });
+        });
+</script>
+</body>
+</html>
+@* 
+    @model TechXPress.Models.Product.ProductDTO
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXpress - Product Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
         :root {
             --bg-main: #060b19;
             --bg-card: #111827;
@@ -1519,4 +3271,4 @@
         });
     </script>
 </body>
-</html>
+</html> *@
