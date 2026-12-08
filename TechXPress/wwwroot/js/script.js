@@ -135,9 +135,4 @@ if (searchForm) {
     });
 }
 
-const helpButton = document.querySelector(".help-button");
-if (helpButton) {
-    helpButton.addEventListener("click", () => {
-        window.alert("TechXpress support is available 24/7.");
-    });
-}
+// The help (?) button is a plain link to the Contact page, so it needs no click handler.
