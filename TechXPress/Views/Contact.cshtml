@@ -511,14 +511,14 @@
 
     <header class="checkout-header">
         <div class="container flex-between">
-            <div class="logo-container">
+            <a asp-controller="Home" asp-action="Index" class="logo-container" style="text-decoration:none; color:inherit;">
                 <div class="logo-icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18 6L6 18M6 6L18 18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </div>
                 <span class="logo-text">Tech<span>X</span>press</span>
-            </div>
+            </a>
 
             <div class="header-features">
                 <div class="feature">
@@ -538,7 +538,7 @@
                 </div>
             </div>
 
-            <a href="#" class="back-to-cart">
+            <a asp-controller="Cart" asp-action="Index" class="back-to-cart">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 Back to cart
             </a>
