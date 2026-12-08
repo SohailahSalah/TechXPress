@@ -41,16 +41,43 @@ namespace TechXPress.Controllers
         [HttpGet]
         public async Task<IActionResult> Track(int id)
         {
-            AttachJwtToken();
-            var order = await _httpClient.GetFromJsonAsync<OrderDTO>($"api/orders/{id}");
-            if (order == null)
-                return NotFound();
+            var currentUserId = GetCurrentUserId();
+            if (!currentUserId.HasValue)
+                return RedirectToAction("Login", "Account");
 
-            var user = await _httpClient.GetFromJsonAsync<UserDTO>($"api/account/users/{order.UserID}");
-            ViewBag.User = user;
+            AttachJwtToken();
+            OrderDTO? order = null;
+
+            if (id > 0)
+            {
+                var response = await _httpClient.GetAsync($"api/orders/{id}");
+                if (response.IsSuccessStatusCode)
+                {
+                    order = await response.Content.ReadFromJsonAsync<OrderDTO>();
+                }
+            }
+            else
+            {
+                var userOrdersRes = await _httpClient.GetAsync($"api/orders/user/{currentUserId.Value}");
+                if (userOrdersRes.IsSuccessStatusCode)
+                {
+                    var orders = await userOrdersRes.Content.ReadFromJsonAsync<List<OrderDTO>>();
+                    order = orders?.OrderByDescending(o => o.OrderID).FirstOrDefault();
+                }
+            }
+
+            if (order == null)
+                return RedirectToAction("Profile", "Account");
+
+            var userRes = await _httpClient.GetAsync($"api/account/users/{order.UserID}");
+            if (userRes.IsSuccessStatusCode)
+            {
+                ViewBag.User = await userRes.Content.ReadFromJsonAsync<UserDTO>();
+            }
 
             return View("~/Views/Tracking.cshtml", order);
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Checkout()
@@ -125,13 +152,36 @@ namespace TechXPress.Controllers
 
             AttachJwtToken();
 
+            OrderDTO? order = null;
+
+            if (orderId.HasValue && orderId.Value > 0)
+            {
+                var response = await _httpClient.GetAsync($"api/orders/{orderId.Value}");
+                if (response.IsSuccessStatusCode)
+                {
+                    order = await response.Content.ReadFromJsonAsync<OrderDTO>();
+                }
+            }
+            else
+            {
+                var userOrdersResponse = await _httpClient.GetAsync($"api/orders/user/{currentUserId.Value}");
+                if (userOrdersResponse.IsSuccessStatusCode)
+                {
+                    var orders = await userOrdersResponse.Content.ReadFromJsonAsync<List<OrderDTO>>();
+                    order = orders?.OrderByDescending(o => o.OrderID).FirstOrDefault();
+                }
+            }
+
+            ViewBag.Order = order;
+
             var paymentModel = new PaymentDTO
             {
-                OrderID = (orderId.HasValue && orderId.Value > 0) ? orderId.Value : 0,
-                Amount = 0
+                OrderID = order?.OrderID ?? (orderId ?? 0),
+                Amount = order?.TotalPrice ?? 0
             };
 
             return View("~/Views/Payment.cshtml", paymentModel);
         }
+
     }
 }

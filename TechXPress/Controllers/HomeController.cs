@@ -36,10 +36,42 @@ namespace TechXPress.Controllers
         {
             return View();
         }
-        public IActionResult Success(PaymentDTO? model = null)
+        [HttpGet]
+        public async Task<IActionResult> Success(int? orderId)
         {
-            return View(model);
+            var paymentModel = new PaymentDTO
+            {
+                OrderID = orderId ?? 0,
+                Amount = 0
+            };
+
+            var userEmail = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+            ViewBag.UserEmail = userEmail;
+
+            if (orderId.HasValue && orderId.Value > 0)
+            {
+                var token = HttpContext.Session.GetString("JwtToken");
+                if (!string.IsNullOrEmpty(token))
+                {
+                    _httpClient.DefaultRequestHeaders.Authorization =
+                        new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+                }
+
+                var response = await _httpClient.GetAsync($"api/orders/{orderId.Value}");
+                if (response.IsSuccessStatusCode)
+                {
+                    var order = await response.Content.ReadFromJsonAsync<TechXPress.Models.Order.OrderDTO>();
+                    if (order != null)
+                    {
+                        paymentModel.OrderID = order.OrderID;
+                        paymentModel.Amount = order.TotalPrice;
+                    }
+                }
+            }
+
+            return View(paymentModel);
         }
+
 
         //[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         //public IActionResult Error()

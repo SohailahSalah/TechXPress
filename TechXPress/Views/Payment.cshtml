@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechXpress - Complete Your Order</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="~/css/payment2.css" rel="stylesheet">
 </head>
 <body>
 
@@ -169,6 +170,13 @@
         </div>
 
         <!-- Right Side: Order Summary -->
+        @{
+            var order = ViewBag.Order as TechXPress.Models.Order.OrderDTO;
+            var items = order?.OrderDetails ?? new List<TechXPress.Models.Order.OrderDetailsDTO>();
+            var totalCount = items.Sum(i => i.Quantity);
+            var totalAmount = order?.TotalPrice ?? Model?.Amount ?? 0;
+        }
+
         <aside class="checkout-summary">
             <div class="summary-header">
                 <div class="summary-icon">
@@ -176,54 +184,43 @@
                 </div>
                 <div>
                     <h2>Order Summary</h2>
-                    <span>3 items ready for checkout</span>
+                    <span>@totalCount @(totalCount == 1 ? "item" : "items") ready for checkout</span>
                 </div>
-                <button class="btn-edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                <a asp-controller="Cart" asp-action="Index" class="btn-edit" title="Edit Cart">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </a>
             </div>
 
             <div class="summary-items">
-                <!-- Item 1 -->
-                <div class="summary-item">
-                    <div class="item-img bg-yellow">
-                        <img src="~/images/earbuds.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?q=80&w=100&auto=format&fit=crop'" alt="Earbuds">
-                        <span class="item-qty">1</span>
-                    </div>
-                    <div class="item-info">
-                        <h4>Samsung Galaxy Buds Live</h4>
-                        <p>16GB/512GB ssd<br>Qty:1</p>
-                    </div>
-                    <span class="item-price">EGP 3,450</span>
-                </div>
-                <!-- Item 2 -->
-                <div class="summary-item">
-                    <div class="item-img bg-wood">
-                        <img src="~/images/laptop-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=100&auto=format&fit=crop'" alt="Laptop">
-                        <span class="item-qty">1</span>
-                    </div>
-                    <div class="item-info">
-                        <h4>Samsung Galaxy Buds Live</h4>
-                        <p>16GB/512GB ssd<br>Qty:1</p>
-                    </div>
-                    <span class="item-price">EGP 3,450</span>
-                </div>
-                <!-- Item 3 -->
-                <div class="summary-item">
-                    <div class="item-img bg-light-gray">
-                        <img src="~/images/camera.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=100&auto=format&fit=crop'" alt="Camera">
-                        <span class="item-qty">1</span>
-                    </div>
-                    <div class="item-info">
-                        <h4>Samsung Galaxy Buds Live</h4>
-                        <p>16GB/512GB ssd<br>Qty:1</p>
-                    </div>
-                    <span class="item-price">EGP 3,450</span>
-                </div>
+                @if (items.Any())
+                {
+                    foreach (var item in items)
+                    {
+                        <div class="summary-item">
+                            <div class="item-img bg-light-gray">
+                                <img src="@(string.IsNullOrEmpty(item.ProductImage) ? "/assets/images/products/unsplash_wBPN8aYudjI@2x.png" : item.ProductImage)"
+                                     onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudjI@2x.png'"
+                                     alt="@item.ProductName">
+                                <span class="item-qty">@item.Quantity</span>
+                            </div>
+                            <div class="item-info">
+                                <h4>@item.ProductName</h4>
+                                <p>Unit: EGP @item.UnitPrice.ToString("N0")<br>Qty: @item.Quantity</p>
+                            </div>
+                            <span class="item-price">EGP @((item.UnitPrice * item.Quantity).ToString("N0"))</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="padding: 12px; color: #64748b;">No items found for this order.</p>
+                }
             </div>
 
             <div class="summary-totals">
                 <div class="total-row">
                     <span>Subtotal</span>
-                    <span>@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
+                    <span>@totalAmount.ToString("N0") EGP</span>
                 </div>
                 <div class="total-row">
                     <span>Estimated shipping</span>
@@ -231,7 +228,7 @@
                 </div>
                 <div class="total-row">
                     <span>Promo discount</span>
-                    <span class="text-orange">$0.00</span>
+                    <span class="text-orange">0 EGP</span>
                 </div>
             </div>
 
@@ -240,7 +237,7 @@
                     <span class="label">Total</span>
                     <span class="tax">Including Taxes</span>
                 </div>
-                <span class="amount">@(Model?.Amount > 0 ? $"{Model.Amount:N0} EGP" : "31,500 EGP")</span>
+                <span class="amount">@totalAmount.ToString("N0") EGP</span>
             </div>
 
             <!-- Active Place Order Button -->
@@ -251,7 +248,7 @@
 
             <div class="secure-text">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                Encrypted & secure checkout
+                Encrypted &amp; secure checkout
             </div>
 
             <div class="trust-badges">
@@ -417,7 +414,8 @@
                             placeOrderBtn.innerHTML = 'Order Placed Successfully!';
                             placeOrderBtn.style.backgroundColor = '#10b981';
                             setTimeout(() => {
-                                window.location.href = '/Home/Success';
+                                const currentOrderId = @(Model?.OrderID > 0 ? Model.OrderID : 0);
+                                window.location.href = `/Home/Success?orderId=${currentOrderId}`;
                             }, 1200);
                             return;
                         }
@@ -474,7 +472,8 @@
                                 `;
 
                                 setTimeout(() => {
-                                    window.location.href = '/Home/Success';
+                                    const currentOrderId = @(Model?.OrderID > 0 ? Model.OrderID : 0);
+                                    window.location.href = `/Home/Success?orderId=${currentOrderId}`;
                                 }, 1800);
                             } else {
                                 throw new Error(data.message || 'Card declined by bank.');

@@ -8,7 +8,13 @@ const emptyState = document.querySelector(".empty-state");
 const cartCount = document.querySelector(".cart-count");
 const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
 const navLinks = document.querySelector(".nav-links");
-let selectedCategory = "all";
+const urlParams = new URLSearchParams(window.location.search);
+
+let selectedCategory = urlParams.get("category") || "all";
+
+if (searchInput) {
+    searchInput.value = urlParams.get("search") || "";
+}
 
 // 1. تحميل عدد المنتجات الحقيقي في السلة أول ما الصفحة تفتح
 async function loadCartCount() {
@@ -67,7 +73,15 @@ categoryButtons.forEach((button) => {
     });
 });
 
+// Apply search and category filters when arriving from Product Details
+categoryButtons.forEach((button) => {
+    button.classList.toggle(
+        "active",
+        button.dataset.category === selectedCategory
+    );
+});
 
+filterProducts();
 
 // 2. ربط زرار Add بالـ API الحقيقي عبر CartController
 document.querySelectorAll(".add-button").forEach((button) => {

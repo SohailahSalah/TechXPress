@@ -42,7 +42,7 @@
                             <a class="dropdown-signout" asp-controller="Account" asp-action="Logout"><span aria-hidden="true">⇥</span>Sign Out</a>
                         </div>
                     </div>
-                    <a class="header-icon help-button" href="#support" aria-label="Help">?</a>
+                    <a asp-controller="Home" asp-action="Contact" class="header-icon help-button" aria-label="Help">?</a>
                     <a asp-controller="Cart" asp-action="Index" class="header-icon cart-icon" aria-label="Shopping cart">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
                         <span class="cart-count" aria-live="polite">0</span>

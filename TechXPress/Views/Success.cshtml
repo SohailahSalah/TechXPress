@@ -435,7 +435,7 @@
                 </div>
                 <div class="detail-row">
                     <span class="label">Email</span>
-                    <span class="value">ahmedali67@@gmail.com</span>
+                    <span class="value">@(!string.IsNullOrEmpty(ViewBag.UserEmail as string) ? ViewBag.UserEmail : "customer@techxpress.com")</span>
                 </div>
                 <div class="detail-row">
                     <span class="label">Total Amount</span>

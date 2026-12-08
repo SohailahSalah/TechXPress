@@ -800,7 +800,7 @@
                     <a asp-controller="Account" asp-action="Profile" class="icon-btn user-btn" aria-label="Profile">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                     </a>
-                    <a asp-controller="Home" asp-action="Index" class="icon-btn" aria-label="Help">
+                    <a asp-controller="Home" asp-action="Contact" class="icon-btn" aria-label="Help">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     </a>
                     <a asp-controller="Cart" asp-action="Index" class="icon-btn cart-btn active-cart" aria-label="Cart">
@@ -1028,11 +1028,11 @@
                         const clearBtn = document.getElementById('btn-clear-all');
                         if (clearBtn) clearBtn.remove();
                         document.getElementById('cart-items-list').innerHTML = `
-                                    <div style="text-align:center; padding: 40px 20px; background: #111827; border-radius: 12px; border: 1px solid #1e293b;">
-                                        <h3 style="margin-bottom: 10px;">Your cart is empty</h3>
-                                        <p style="color: #94a3b8; margin-bottom: 20px;">Looks like you haven't added any tech yet.</p>
-                                        <a href="/Home/Index#products" style="display:inline-block; padding: 12px 24px; background: #06b6d4; color: #060b19; font-weight: 700; border-radius: 8px; text-decoration:none;">Continue Shopping</a>
-                                    </div>`;
+                                                <div style="text-align:center; padding: 40px 20px; background: #111827; border-radius: 12px; border: 1px solid #1e293b;">
+                                                    <h3 style="margin-bottom: 10px;">Your cart is empty</h3>
+                                                    <p style="color: #94a3b8; margin-bottom: 20px;">Looks like you haven't added any tech yet.</p>
+                                                    <a href="/Home/Index#products" style="display:inline-block; padding: 12px 24px; background: #06b6d4; color: #060b19; font-weight: 700; border-radius: 8px; text-decoration:none;">Continue Shopping</a>
+                                                </div>`;
                     }
                 }
 
@@ -1116,4 +1116,3 @@
     </script>
 </body>
 </html>
-
