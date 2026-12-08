@@ -272,17 +272,17 @@ button { color: inherit; }
 .button-link:hover { color: #fff; }
 
 .hero-visual {
-  position: absolute;
-  z-index: 0;
-  top: 117px;
-  left: 41.8%;
-  width: 58.2%;
-  height: 405px;
-  background-image: url("design/Home@3x.png");
-  background-repeat: no-repeat;
-  background-size: 100vw auto;
-  background-position: -42.4vw -18.3vw;
-  pointer-events: none;
+    position: absolute;
+    z-index: 0;
+    top: 117px;
+    left: 41.8%;
+    width: 58.2%;
+    height: 405px;
+    background-image: url("/assets/images/products/unsplash_wBPN8aYudji@2x.png");
+    background-repeat: no-repeat;
+    background-size: 100vw auto;
+    background-position: -42.4vw -18.3vw;
+    pointer-events: none;
 }
 
 .hero-dots {

@@ -948,15 +948,15 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
         <div class="product-gallery">
             <div class="main-image bg-light-brown">
                 <button class="zoom-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-                <img src="@(string.IsNullOrEmpty(Model.Image) ? Url.Content("~/images/laptop-1.jpg") : Model.Image)" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop'" alt="@Model.Name" id="mainProductImage">
+                <img src="@(string.IsNullOrEmpty(Model.Image) ? Url.Content("~/assets/images/products/unsplash_wBPN8aYudji@2x.png") : (Model.Image.StartsWith("/") || Model.Image.StartsWith("~") ? Url.Content(Model.Image) : Url.Content("~/assets/images/products/" + Model.Image)))" onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudji@2x.png';" alt="@Model.Name" id="mainProductImage" />
                 <span class="image-counter">1/4</span>
             </div>
             <div class="thumbnail-list">
-                <div class="thumb active bg-light-brown"><img src="~/images/laptop-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=200&auto=format&fit=crop'" alt="Thumb 1"></div>
-                <div class="thumb bg-light-gray"><img src="~/images/laptop-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=200&auto=format&fit=crop'" alt="Thumb 2"></div>
-                <div class="thumb bg-gray"><img src="~/images/laptop-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=200&auto=format&fit=crop'" alt="Thumb 3"></div>
-                <div class="thumb bg-dark"><img src="~/images/laptop-4.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=200&auto=format&fit=crop'" alt="Thumb 4"></div>
-            </div>
+    <div class="thumb active bg-light-brown"><img src="@(string.IsNullOrEmpty(Model.Image) ? Url.Content("~/assets/images/products/unsplash_wBPN8aYudji@2x.png") : (Model.Image.StartsWith("/") || Model.Image.StartsWith("~") ? Url.Content(Model.Image) : Url.Content("~/assets/images/products/" + Model.Image)))" onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudji@2x.png';" alt="Thumb 1" /></div>
+    <div class="thumb bg-light-gray"><img src="@Url.Content("~/assets/images/products/unsplash_wBPN8aYudji@2x.png")" onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudji@2x.png';" alt="Thumb 2" /></div>
+    <div class="thumb bg-gray"><img src="@Url.Content("~/assets/images/products/unsplash_wBPN8aYudji@2x.png")" onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudji@2x.png';" alt="Thumb 3" /></div>
+    <div class="thumb bg-dark"><img src="@Url.Content("~/assets/images/products/unsplash_wBPN8aYudji@2x.png")" onerror="this.onerror=null;this.src='/assets/images/products/unsplash_wBPN8aYudji@2x.png';" alt="Thumb 4" /></div>
+</div>
         </div>
 
         <!-- Product Info -->
@@ -1255,7 +1255,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                         <li><a href="#">Returns & Refunds</a></li>
                         <li><a href="#">Shipping Info</a></li>
                         <li><a href="#">Warranty Policy</a></li>
-                        <li><a href="#">Contact US</a></li>
+                        <li><a href="/Home/Contact">Contact US</a></li>
                     </ul>
                 </div>
                 <div class="link-column">
@@ -1308,22 +1308,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 2. التحكم في الكمية (زيادة ونقصان)
-    const qtyInput = document.getElementById('qtyInput');
-    const minusBtn = document.querySelector('.qty-btn.minus');
-    const plusBtn = document.querySelector('.qty-btn.plus');
-
-    minusBtn.addEventListener('click', () => {
-        let currentVal = parseInt(qtyInput.value);
-        if (currentVal > 1) {
-            qtyInput.value = currentVal - 1;
-        }
-    });
-
-    plusBtn.addEventListener('click', () => {
-        let currentVal = parseInt(qtyInput.value);
-        if (currentVal < 10) { // حد أقصى 10 مثلاً
-            qtyInput.value = currentVal + 1;
-        }
+    
     });
 
    
@@ -1423,7 +1408,60 @@ addToCartBtn.addEventListener('click', async function () {
             }, 1500);
         });
     });
+                
 });
+    </script>
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const minusBtn = document.querySelector(".qty-btn.minus");
+                const plusBtn = document.querySelector(".qty-btn.plus");
+                const qtyInput = document.getElementById("qtyInput");
+                const addToCartBtn = document.getElementById("addToCartBtn");
+                const productId = @Model.ProductID;
+
+                if (minusBtn && qtyInput) {
+                    minusBtn.addEventListener("click", () => {
+                        let val = parseInt(qtyInput.value || "1", 10);
+                        if (val > 1) qtyInput.value = val - 1;
+                    });
+                }
+
+                if (plusBtn && qtyInput) {
+                    plusBtn.addEventListener("click", () => {
+                        let val = parseInt(qtyInput.value || "1", 10);
+                        qtyInput.value = val + 1;
+                    });
+                }
+
+                if (addToCartBtn) {
+                    addToCartBtn.addEventListener("click", async () => {
+                        const quantity = parseInt(qtyInput?.value || "1", 10) || 1;
+
+                        const response = await fetch("/Cart/AddToCart", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ ProductID: productId, Quantity: quantity })
+                        });
+
+                        if (response.status === 401) {
+                            window.location.href = "/Account/Login";
+                            return;
+                        }
+
+                        if (!response.ok) {
+                            alert("Could not add product to cart.");
+                            return;
+                        }
+
+                        const data = await response.json();
+                        const badge = document.getElementById("cartCount") || document.querySelector(".cart-count");
+                        if (badge && typeof data.count !== "undefined") {
+                            badge.textContent = data.count;
+                        }
+                        alert("Product added to cart successfully.");
+                    });
+                }
+            });
     </script>
 </body>
 </html>

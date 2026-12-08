@@ -192,7 +192,7 @@
                             <article class="product-card" data-category="@categorySlug" data-name="@item.Name">
                                 <div class="product-image-wrap">
                                     <a asp-controller="Home" asp-action="ProductDetails" asp-route-id="@item.ProductID">
-    <img src="@(string.IsNullOrEmpty(item.Image) ? "/Assets/Images/products/unsplash_w8PNaYudjIw.png" : item.Image)" alt="@item.Name">
+    <img src="@(string.IsNullOrEmpty(item.Image) ? "/assets/images/products/unsplash_wBPN8aYudji@2x.png" : (item.Image.StartsWith("/") ? item.Image : "/" + item.Image))" alt="@item.Name" />
 </a>
                                     <button class="favorite-button" type="button" aria-label="Add @item.Name to favorites" aria-pressed="false">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"></path></svg>
