@@ -1,22 +1,26 @@
-# 🛒 TechXpress - Electronics E-Commerce Platform
+# 🛒 TechXPress - Electronics E-Commerce Platform
 
-TechXpress is a modern electronics e-commerce web application.
+TechXPress is a modern electronics e-commerce web application.
+
+---
+
+## 📊 Project Infographic
+
+![TechXPress Infographic](./infographic/Screenshot 2026-12-18 001425.png")
 
 ---
 
 ## 🎨 UI/UX Design System & Prototype
 
-The user interface for **TechXpress** is designed using Figma with a 12-column responsive grid, Dark Mode theme, and Auto Layout components.
+The user interface for **TechXPress** is designed using Figma with a 12-column responsive grid, Dark Mode theme, and a clean component library tailored for modern electronics shopping.
 
-* 🔗 **Figma Design File:** [Click here to open Figma Project Link](https://www.figma.com/design/qlNyZiolkly7FMBkZlVkxh/TechXpress?node-id=1-7&t=4Fi2cbjcKKE9sGpD-1)
-
-### 📌 Completed Pages (Ready for Frontend Development):
-- [x] **Homepage** (`/`)
-- [x] **Product Details Page - PDP** (`/product/:id`)
-- [x] **Shopping Cart** (`/cart`)
-
-### ⏳ Work in Progress:
-- [ ] **Checkout Page** (`/checkout`)
+🔗 **Figma Prototype & Design:** [View on Figma](https://www.figma.com/design/qlNyZiolkly7FMBkZlVkxh/TechXpress?node-id=1-7&t=ezaXdPCUHhEg4I8v-1)
 
 ---
-*Note for Developers: Please refer to the Figma Inspect Panel for colors, spacing, and CSS properties.*
+
+## 🏗️ Project Structure
+
+* **`TechXPress/`** — Frontend / Client application.
+* **`TechXPress_Api/`** — Backend ASP.NET Core Web API.
+* **`database Backup/`** — Database backup files.
+* **`infographic/`** — Project infographic overview.
